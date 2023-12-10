@@ -1,0 +1,238 @@
+:Author: John Reppy
+:Date: 2020-09-10
+:stem: asciimath
+:source-highlighter: pygments
+
+== Overview
+
+This document describes the format of **binfiles**, which are used to
+store static environment and machine code produced by compilation,
+and the linking conventions.
+
+The *binfile* format was designed by Matthias Blume and was originally
+documented in the source code (`compiler/Execution/binfile/binfile.sml`
+and `runtime/kernel/boot.c`).  It was simplified by removing the
+support for multiple code objects in SML/NJ Version 110.99.
+It has been further modified for 2021.1 to include an initial file
+identifier and more structured version information (including a
+proper version).  The current version of the new format is `20211123`.
+
+== Binfile Format Description
+
+The *binfile* format is a machine-independent container format.  The
+integer fields (lengths _etc._) are 32-bit integers in big-endian
+format.  It consists of a header followed by the payload.
+The structure of a *binfile* is as follows:
+
+[cols=">6m,>1m,<30a",options="header"]
+|====
+|       Start | Size | Description
+|           0 |    h | File header as described below.
+|           h |    l | pickle of exported lambda-expr. (`l == lambdaSzB`)
+|         l+h |    g | GUID area (`g == guid`)
+|       g+l+h |    p | padding (`p == pad`)
+|     p+g+l+h |    c | code area (`c == codeSzB`)
+|   c+p+g+l+h |    e | pickle of static environment (`e == envSzB`)
+| e+c+p+g+l+h |    - | end of file
+|====
+
+=== Old-style Header Layout
+
+The 110.99 (and earlier) header has the following layout, where the first =
+column specifies the start offset in bytes, the second column specifies
+the size in bytes, and the third column describes the purpose of the field.
+
+[cols=">6m,>1m,<30a",options="header"]
+|====
+|   Start | Size | Description
+|     0   |   16 | magic string
+|    16   |    4 | number of import values (`importCnt`)
+|    20   |    4 | number of exports (`exportCnt`; always 0 or 1)
+|    24   |    4 | size of import tree area in bytes (`importSzB`)
+|    28   |    4 | size of CM-specific info in bytes (`cmInfoSzB`)
+|    32   |    4 | size of pickled lambda-expression in bytes (`lambdaSzB`)
+|    36   |    4 | size of GUID area in bytes (`g`)
+|    40   |    4 | size of padding in bytes (`pad`)
+|    44   |    4 | size of code area in bytes (`codeSzB`)
+|    48   |    4 | size of pickled environment in bytes (`envSzB`)
+|    52   |    i | import trees (`i == importSzB`)
+|  i+52   |   ex | export pids (`ex == 16 * exportCnt`; __i.e.__, 0 or 16)
+| ex+i+52 |   cm | CM info (``cm == cmInfoSzB``)
+|====
+
+The first 16-bytes of the header contain the so-called "magic string," which
+is formed from the architecture and version number.  The basic format is
+"``<``__arch__``>-<``__version__``>``", with the architecture limited to seven
+characters and the version limited to eight (leaving one character for the "``-``").
+The string is then padded with spaces to 16 bytes.  The CM info is a sequence of
+PIDs, where the first one is the static PID and the second is the unused lambda PID.
+
+=== New Header Layout
+
+Starting with version 2021.1, the 16-byte magic string has been replaced with a
+40-byte file identifier and version information.
+--
+  * The first eight bytes is the file kind, which is the string `"BinFile "`.
+  * The next four bytes is a file-format version number that is formed by taking
+    the date of the version as an eight-digit hexidecimal number (__YYYYMMDD__).
+  * The next 12 bytes are a space-padded string that specified the architecture
+    (as previously specified in the magic string).
+  * The last 16 bytes are a space-padded string that specified the **SML/NJ**
+    version number (as previously specified in the magic string).  The format of
+    the version number is a sequence of two or three version numbers separated
+    by periods followed by an optional suffix (__e.g.__, `"2021.1-rc1"`)
+--
+
+The new file layout is as follows:
+
+[cols=">6m,>1m,<30a",options="header"]
+|====
+|   Start | Size | Description
+|     0   |    8 | file kind (`"BinFile "`)
+|     8   |    4 | version number (date in YYYYMMDD format using hex digits)
+|    12   |   12 | architecture as a space padded string (e.g., `"AMD64       "`).
+|    24   |   16 | version number as a space-padded string (e.g., `"2021.1-rc1      "`).
+|    40   |    4 | number of import values (`importCnt`)
+|    44   |    4 | number of exports (`exportCnt`; always 0 or 1)
+|    48   |    4 | size of import tree area in bytes (`importSzB`)
+|    52   |    4 | size of CM-specific info in bytes (`cmInfoSzB`)
+|    56   |    4 | size of GUID area in bytes (`g`)
+|    60   |    4 | size of padding in bytes (`pad`)
+|    64   |    4 | size of code area in bytes (`codeSzB`)
+|    68   |    4 | size of pickled environment in bytes (`envSzB`)
+|    72   |    i | import trees (`i == importSzB`)
+|  i+72   |   ex | export pids (`ex == 16 * exportCnt`; __i.e.__, 0 or 16)
+| ex+i+72 |   cm | CM info (``cm == cmInfoSzB``)
+|====
+
+Also note that for the time being, both the old and new header formats are
+supported.  At some point, the old format will be deprecated.
+
+=== Import Tree Format Description
+
+The import tree area contains a list of `(pid * tree)` pairs,
+where the total number of leaves in all the trees is `importCnt`.
+For each `(pid * tree)` pair, the pid specifies a module, which is
+represented at runtime as a nested record structure, and the tree
+specifies sub-components of the module.
+
+The pids are stored directly as 16-byte strings.  Trees are
+constructed according to the following datatype:
+
+[source,sml]
+------------
+datatype tree = NODE of (int * tree) list
+------------
+
+where leaves have the form `NODE []` and the integers specify
+indices into the record structure that represents the module.
+
+The trees are serialized in a left-to-right preorder traversal.
+tree node stem:[tt"NODE"[(n_1, k_1), ... (n_m, k_m)\]] is serialized
+as stem:[m n_1 k_1 ... n_m k_m], where stem:[m] and the stem:[n_i]
+are packed integers (see below) and the stem:[k_i] are the serialized
+subtrees.
+
+Leaves in this tree have the form `NODE []`.  Trees are serialized
+in a left-to-right preorder; `NODE l` is represented by the integer
+`n` (where `n` is the length of `l`) followed by `n` serialized
+subtrees with type `int * node`.   Each subcomponent
+consists of the integer selector followed by the corresponding
+serialized tree.
+
+==== Packed Integers
+
+Integer values in the import tree area (lengths and selectors) are
+written in "packed" integer format. In particular, this means that
+Values in the range `0..127` are represented by only one byte.
+Conceptually, the following pickling routine is used:
+
+[source,c]
+----------
+void recur_write_ul (unsigned long l, FILE *file)
+{
+    if (l != 0) {
+	recur_write_ul (l >> 7, file);
+	putc ((l & 0x7f) | 0x80, file);
+    }
+}
+
+void write_ul (unsigned long l, FILE *file)
+{
+    recur_write_ul (l >> 7, file);
+    putc (l & 0x7f, file);
+}
+----------
+
+=== Export PIDs
+
+A *binfile* has zero or one exports.  If present, the export is identified
+by a 16-byte *PID*. Thus, the size (`ex`) of the exports is `0` or `16` bytes.
+
+=== Code Area Format Description
+
+The code area contains two segements.  The first segment is the "data"
+segment -- responsible for creating literal constants on the heap.
+The idea is that code in the data segment will be executed only once at
+link-time. Thus, it can then be garbage-collected immediately. (In fact,
+the data segment does not consist of machine code but of code for an
+https://github.com/smlnj/smlnj/wiki/Literals[internal bytecode engine].)
+The second segment is the executable code for the module.
+
+In the *binfile*, each code segment consists of a size __s__, entry point, and
+code bytes.  The size and entry-point are 32-bit big-endian integers
+followed by __s__ bytes of machine (or byte) code. The total length of the
+code segments (including the bytes spent on representing individual sizes
+and entry points) is codeSzB.  The entrypoint field for the data segment
+is currently ignored (and should be 0).
+
+== Linking Conventions
+
+Linking is achieved by executing the two segments in sequential order.
+
+The code segment receives a record as its single argument, which has
+`importCnt+1` components.  The first `importCnt` components correspond
+to the leaves of the import trees.  The final component is the result
+from executing the data segment.
+
+The result of the code segment represents the exports of the compilation
+unit.  It is to be paired up with the export pid and stored in the
+dynamic environment.  If there is no export pid, then the final result
+will be thrown away.
+
+The import trees are used for constructing the argument record for the
+code segment.  The pid at the root of each tree is the key for
+looking up a value in the existing dynamic environment.  In general,
+that value will be a record.  The selector fields of the import tree
+associated with the pid are used to recursively fetch components of that
+record.
+
+== Stable Archives
+
+A __stable archive__ is a single-file representation of a library.
+It consists of a collection of binfiles with their associated
+dependency information stored as a single file (see `base/cm/stable/stabilize.sml`).
+The legacy format of a stable archive is
+
+[cols=">6m,>1m,<30a",options="header"]
+|====
+|   Start | Size | Description
+|     0   |   16 | library stamp
+|    16   |    4 | size of the pickled dependency graph in bytes (`dg`)
+|    20   |   dg | the pickled dependency graph
+|====
+
+As of 2021.1+, the first 8 bytes of a stable archive is the file kind,
+which is the eight-character string `"StabArch"`).  The new file format is
+as follows:
+
+[cols=">6m,>1m,<30a",options="header"]
+|====
+|   Start | Size | Description
+|     0   |    8 | file kind (`"StabArch"`)
+|     8   |   16 | library stamp
+|    24   |    4 | size of the pickled dependency graph in bytes (`dg`)
+|    28   |   dg | the pickled dependency graph
+|====
+
+**INCOMPLETE**

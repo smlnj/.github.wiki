@@ -1,0 +1,297 @@
+:Author: John Reppy
+:Date: 2023-02-08
+:stem: latexmath
+:source-highlighter: pygments
+
+This document consists of a table that describes how the
+C-Machine registers are mapped to hardware resources.
+
+[cols="1,^1,^1,^1,^1,^1,^1,^1",grid=cols,stripes=none]
+|===
+| CPS Register | AMD64 | Arm64 | PPC | SPARC | x86 | Alpha | HPPA
+
+| *alloc ptr*
+| `rdi`
+| `x24`
+| `r14`
+| `l7`
+| `edi`
+| `r13`
+| `r3`
+
+| *limit ptr*
+| `r14`
+| `x25`
+| `r15`
+| `g4`
+| _in memory_
+| `r9`
+| `r4`
+
+| *store ptr*
+| `r15`
+| `x26`
+| `r16`
+| `l5`
+| _in memory_
+| `r12`
+| `r5`
+
+| *exn ptr*
+| _in memory_
+| `x27`
+| `r21`
+| `l6`
+| _in memory_
+| `r14`
+| `r6`
+
+| *var ptr*
+| _in memory_
+| `x28`
+| `r22`
+| `i5`
+| _in memory_
+| `r10`
+| `r7`
+
+| *GC link*
+| _in memory_
+| `lr` (`x30`)
+| `lr`
+| `o7`
+| _in memory_
+| `r26`
+| `r31`
+
+| *base ptr*
+| _in memory_
+| _in memory_
+| `r23`
+| `i3`
+| _in memory_
+| `r4`
+| `r8`
+
+| *std link*
+| `r8`
+| `x3`
+| `r17`
+| `g1`
+| *vreg 0*
+| `r3`
+| `r9`
+
+| *std clos*
+| `r9`
+| `x2`
+| `r18`
+| `i2`
+| *vreg 1*
+| `r2`
+| `r10`
+
+| *std cont*
+| `rsi`
+| `x1`
+| `r20`
+| `i1`
+| `esi`
+| `r1`
+| `r12`
+
+| *misc0*
+| `rbx`
+| `x4`
+| `r24`
+| `g2`
+| `ebx`
+| `r5`
+| `r1`
+
+| *misc1*
+| `rcx`
+| `x5`
+| `r25`
+| `g3`
+| `ecx`
+| `r6`
+| `r13`
+
+| *misc2*
+| `rdx`
+| `x6`
+| `r26`
+| `o0`
+| `edx`
+| `r7`
+| `r14`
+
+| *std arg*
+| `rbp`
+| `x0`
+| `r19`
+| `i0`
+| `ebp`
+| `r0`
+| `r11`
+
+| *misc3*
+| `r10`
+| `x7`
+| `r27`
+| `o1`
+| *vreg 10*
+| `r8`
+| `r15`
+
+| *misc4*
+| `r11`
+| `x8`
+| `r29`
+| `l0`
+| *vreg 11*
+| `r15`
+| `r16`
+
+| *misc5*
+| `r12`
+| `x9`
+| `r30`
+| `l1`
+| *vreg 12*
+| `r16`
+| `r17`
+
+| *misc6*
+| `r13`
+| `x10`
+| `r31`
+| `l2`
+| *vreg 13*
+| `r17`
+| `r18`
+
+| *misc7*
+| _na_
+| `x11`
+| `r3`
+| `l3`
+| *vreg 14*
+| `r18`
+| `r19`
+
+| *misc8*
+| _na_
+| `x12`
+| `r4`
+| `l4`
+| *vreg 15*
+| `r19`
+| `r20`
+
+| *misc9*
+| _na_
+| `x13`
+| `r5`
+| `i4`
+| *vreg 16*
+| `r20`
+| `r21`
+
+| *misc10*
+| _na_
+| `x14`
+| `r6`
+| `i6`
+| _na_
+| `r21`
+| `r22`
+
+| *misc11*
+| _na_
+| `x15`
+| `r7`
+| `i7`
+| _na_
+| `r22`
+| `r23`
+
+| *misc12*
+| _na_
+| `x16`
+| `r8`
+| `o3`
+| _na_
+| `r23`
+| `r24`
+
+| *misc13*
+| _na_
+| `x19`
+| `r9`
+| `o4`
+| _na_
+| `r24`
+| `r25`
+
+| *misc14*
+| _na_
+| `x20`
+| `r10`
+| `o5`
+| _na_
+| `r25`
+| `r26`
+
+| *misc15*
+| _na_
+| `x21`
+| `r11`
+| _na_
+| _na_
+| `r27`
+| `r28`
+
+| *misc16*
+| _na_
+| `x22`
+| `r12`
+| _na_
+| _na_
+| _na_
+| `r2`
+
+| *misc17*
+| _na_
+| `x23`
+| `r13`
+| _na_
+| _na_
+| _na_
+| _na_
+
+| | | | | | | |
+
+| *scratch*
+| `rax`
+| `x17`
+| _none_
+| _none_
+| `eax`
+| `r11`
+| _none_
+
+|===
+
+== Notes
+
+--
+* The compiler treats the first three miscregs (*misc0*, *misc1*, *misc2*)
+  as "callee-save" registers
+
+* The *Alpha* and *HPPA* are no longer supported, but are included here for reference.
+
+* The `rbp` register is available on the AMD64 because we use a virtual frame pointer in the
+  code generator.
+--
