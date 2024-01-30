@@ -314,7 +314,7 @@ The `pure` datatype collects together operations that cannot cause an exception.
   * expose the representation of arrays and vectors to CPS so that CSE can be used to
     eliminate redundant memory operations.  This should also simplify the code
     generator a bit, since many operations have to fetch the data pointer.  It could
-    also make substrings and slices more efficient.  (See `new-sequence-primops.md`
+    also make substrings and slices more efficient.  (See [[New Primitives for Sequences]]
     for a proposal).
 
   * Replace `RAW64SUBSCRIPT` with a `RAWSUBSCRIPT of numkind` to support packed
