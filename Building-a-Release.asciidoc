@@ -3,12 +3,10 @@
 :stem: asciimath
 :source-highlighter: pygments
 
-== Building a Release (Legacy Version)
-
 This page documents the steps required to build a release of the legacy version
 of the **SML/NJ** system.
 
-=== Conventions
+== Conventions
 
 In the discussion below, we use ``__$VERSION__`` to represent the release version in
 question (*e.g.*, `110.99.5`), ``__$ARCH__`` to represent the host
@@ -18,7 +16,7 @@ operating system (*e.g.*, `unix`).
 We also use ``__$ROOTDIR__`` to refer to the root of a clone of the
 https://github.com/smlnj/legacy[legacy repository].
 
-=== Overview
+== Overview
 
 The main steps in building a release are as follows:
 
@@ -42,9 +40,9 @@ The main steps in building a release are as follows:
 . Add a link to ``dist/working/__$VERSION__/__$VERSION__-README.html`` to
   ``dist/index.html``.
 
-=== Detailed Instructions
+== Detailed Instructions
 
-==== Building `.bin` Files
+=== Building `.bin` Files
 
 The first step is to generate the pre-compiled `.bin` files that are necessary
 to bootstrap the system.  We typically do this step on a Unix machine (*e.g.*,
@@ -99,7 +97,7 @@ and then use it to generate the documentation files and source tarballs.
 
 . Copy tarballs to the distribution directory.
 
-=== The `prepare-release.sh` Script
+== The `prepare-release.sh` Script
 
 The `admin/prepare-release.sh` shell script does most of the work preparing the
 release tarballs.  Specifically, it executes the following steps:
