@@ -1,0 +1,58 @@
+:Author: John Reppy
+:Date: 2023-02-09
+:stem: asciimath
+:source-highlighter: pygments
+
+== Building a Release (Legacy Version)
+
+This page documents the steps required to build a release of the legacy version
+of the **SML/NJ** system.
+
+=== Conventions
+
+In the discussion below, we use ``__$VERSION__`` to represent the release version in
+question (*e.g.*, `110.99.5`), ``__$ARCH__`` to represent the host
+architecture (*e.g.*, `amd64`), and ``__$OS__`` to represent the host
+operating system (*e.g.*, `unix`).
+
+We also use ``__$ROOTDIR__`` to refer to the root of a clone of the
+https://github.com/smlnj/legacy[legacy repository].
+
+=== Overview
+
+The main steps in building a release are as follows:
+
+1. Create the directory to contain the release;
+  *i.e.*, ``/stage/web_static/htdocs/dist/working/__$VERSION__``.
+
+2. Write the ``__$VERSION__-README.adoc`` file and commit it.
+  Also update the `HISTORY.txt` file.
+
+3. Run the allcross script in base/system to build boot directories for
+  all the architectures and create tarballs from them.
+  Copy these tarballs to the ``dist/working/__$VERSION__`` directory
+  created in the first step.
+
+4. Export source directories and create tarballs and transfer them to
+  the distribution directory.
+
+5. Create installers for **macOS** and **Windows**. Add these to the
+  distribution directory.
+
+6. Add a link to ``dist/working/__$VERSION__/__$VERSION__-README.html`` to
+  ``dist/index.html``.
+
+=== Detailed Instructions
+
+==== Building `.bin` Files
+
+The first step is to generate the pre-compiled `.bin` files that are necessary
+to bootstrap the system.  We typically do this step on a Unix machine (*e.g.*,
+**Linux** or **macOS**).
+
+We assume that you have a current version of **SML/NJ** installed and in your
+shell path.
+
+1.
+
+=====
