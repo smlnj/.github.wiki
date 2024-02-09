@@ -22,24 +22,24 @@ https://github.com/smlnj/legacy[legacy repository].
 
 The main steps in building a release are as follows:
 
-1. Create the directory to contain the release;
+. Create the directory to contain the release;
   *i.e.*, ``/stage/web_static/htdocs/dist/working/__$VERSION__``.
 
-2. Write the ``__$VERSION__-README.adoc`` file and commit it.
+. Write the ``__$VERSION__-README.adoc`` file and commit it.
   Also update the `HISTORY.txt` file.
 
-3. Run the allcross script in base/system to build boot directories for
+. Run the allcross script in base/system to build boot directories for
   all the architectures and create tarballs from them.
   Copy these tarballs to the ``dist/working/__$VERSION__`` directory
   created in the first step.
 
-4. Export source directories and create tarballs and transfer them to
+. Export source directories and create tarballs and transfer them to
   the distribution directory.
 
-5. Create installers for **macOS** and **Windows**. Add these to the
+. Create installers for **macOS** and **Windows**. Add these to the
   distribution directory.
 
-6. Add a link to ``dist/working/__$VERSION__/__$VERSION__-README.html`` to
+. Add a link to ``dist/working/__$VERSION__/__$VERSION__-README.html`` to
   ``dist/index.html``.
 
 === Detailed Instructions
@@ -53,6 +53,69 @@ to bootstrap the system.  We typically do this step on a Unix machine (*e.g.*,
 We assume that you have a current version of **SML/NJ** installed and in your
 shell path.
 
-1.
+. Make sure that you have an up-to-date copy of the repository and that you have
+pushed all of your local changes.
 
-=====
+. Update the `HISTORY.txt` file (``__$ROOTDIR__/doc/src/changelog/HISTORY.txt``)
+  by adding a new version section header.
++
+You should also check that the release notes
+(``__$ROOTDIR__/doc/src/releasenotes/__$VERSION__-README.adoc``) are complete.
++
+Push the changes that you made to **GitHub**.
+
+. In the ``__$ROOTDIR__`` directory, run the prepare-release script; _e.g._,
++
+[source,shell,subs="+quotes"]
+----
+./admin/prepare-release.sh -d "February 14, 2024" __$VERSION__
+----
++
+The date argument (_i.e._, ``-d "February 14, 2024"``) is optional, but the version
+number is required.  This script does most of the work of generating the files for
+a release (see xref:_the_prepare_release_sh_script[below] for details).  This script
+produces a log of its work in the file ``LOG-__$VERSION__``.
+
+. Assuming that there were no problems with the previous step, we can now tag the
+  release.
++
+[source,shell,subs="+quotes"]
+----
+git tag -a v__$VERSION__ -m "release __$VERSION__"
+git push
+----
+
+. Create source tarballs in a scratch directory.
++
+[source,shell]
+----
+mkdir tmp
+cd tmp
+../admin/build-tar-files.sh
+----
++
+The `build-tar-files.sh` script will make a fresh clone of the legacy repository
+and then use it to generate the documentation files and source tarballs.
+
+. Copy tarballs to the distribution directory.
+
+=== The `prepare-release.sh` Script
+
+The `admin/prepare-release.sh` shell script does most of the work preparing the
+release tarballs.  Specifically, it executes the following steps:
+
+. Checks for local changes that have not been staged or committed.
+
+. Refresh the sources by doing a `git pull` command and then a `git push`.
+
+. Compile the compiler to a fixed-point and install it in the `bin` and `lib`
+  directories.
+
+. Update the `config/version` and `config/releasedate` files for the new release.
+  These changes are pushed to **GitHub**.
+
+. Compile the compiler to a fixed-point again.
+
+. Using the new compiler, cross compile to the various targets supported by the
+  system.  This step will produce compressed tarballs of the bin files for the
+  various targets.

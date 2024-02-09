@@ -4,6 +4,8 @@ Welcome to the **SML/NJ** wiki!  We plan to use this wiki as both a
 user's resource with documentation about the system and as a developer
 resource.
 
-For now, we just have the [[developer notes|Developer-Notes]], which
-documentation of the compiler and runtime system internals; and various
-other notes related to the system.
+* The [[developer notes|Developer-Notes]] document various aspects of the
+  compiler and runtime system internals.  In addition, there are draft
+  proposals for future improvements to the system.
+
+* [[Instructions for building a release of the legacy system|Building-a-Release]].
