@@ -4,7 +4,9 @@
 :source-highlighter: pygments
 
 This page documents the steps required to build a release of the legacy version
-of the **SML/NJ** system.
+of the **SML/NJ** system.  The parts related to uploading the release for
+distribution assume access to the University of Chicago Computer Science
+Department's systems.
 
 == Conventions
 

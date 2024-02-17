@@ -8,4 +8,4 @@ resource.
   compiler and runtime system internals.  In addition, there are draft
   proposals for future improvements to the system.
 
-* [[Instructions for building a release of the legacy system|Building-a-Release]].
+* [[Instructions for building a release of the legacy system|Building-a-Legacy-Release]].
