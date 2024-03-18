@@ -99,6 +99,10 @@ and then use it to generate the documentation files and source tarballs.
 
 . Copy tarballs to the distribution directory.
 
+== Building the MSI File for Windows
+
+Follow the steps in the https://github.com/smlnj/legacy/blob/main/win-dist/README.md[win-dist README].
+
 == The `prepare-release.sh` Script
 
 The `admin/prepare-release.sh` shell script does most of the work preparing the
