@@ -82,7 +82,7 @@ produces a log of its work in the file ``LOG-__$VERSION__``.
 [source,shell,subs="+quotes"]
 ----
 git tag -a v__$VERSION__ -m "release __$VERSION__"
-git push
+git push origin tag v__$VERSION__
 ----
 
 . Create source tarballs in a scratch directory.
