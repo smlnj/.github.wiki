@@ -31,7 +31,7 @@ heap allocation and garbage collection.
 The global **SML** registers are accessed via special instructions in the **CFG**.
 
 * The exception-handler register holds the closure of the current exception
-  handler.  For various reasons, this is represented as a *function* closure,
+  handler.  For various reasons, the exception handler is represented as a *function* closure,
   instead of as a *continuation*.
 
 * The var pointer register is a register that can be used to hold a pointer
