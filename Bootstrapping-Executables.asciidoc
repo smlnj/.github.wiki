@@ -1,0 +1,32 @@
+:Author: John Reppy
+:Date: 2020-09-10
+:stem: asciimath
+:source-highlighter: pygments
+
+== Overview
+
+This page explains the underlying steps that are used to build an executable
+program from *SML* sources.  This method is used both to bootstrap the initial
+interactive system as part of building the system from scratch, as well as
+by the `ml-build` command that is used to create executable programs from
+source code.
+
+== Batch Compilation
+
+== The `BOOTLIST`
+
+Entries in the boot-file list have the following syntax:
+
+> _filename_ [ `@` _offset_ [ `:` _desc_ ] ]
+
+where *filename* is the name of the binfile, _offset_ is an optional
+offset into the binfile (for stable libraries), and _desc_ is the
+optional name of the object being loaded.  The _offset_ defaults to 0
+and the _desc_ defaults to _filename_.  Note that the _desc_ field
+typically includes both the filename and the offset, as well as the
+name of the source file being loaded.
+
+== Bootstrapping
+
+The runtime system has a "boot loader" mode that will bootstrap an executable
+from a boot-file list and a collection of pre-compiled bin files.
