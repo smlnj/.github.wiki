@@ -19,7 +19,7 @@ Entries in the boot-file list have the following syntax:
 
 > _filename_ [ `@` _offset_ [ `:` _desc_ ] ]
 
-where *filename* is the name of the binfile, _offset_ is an optional
+where _filename_ is the name of the binfile, _offset_ is an optional
 offset into the binfile (for stable libraries), and _desc_ is the
 optional name of the object being loaded.  The _offset_ defaults to 0
 and the _desc_ defaults to _filename_.  Note that the _desc_ field
@@ -29,4 +29,4 @@ name of the source file being loaded.
 == Bootstrapping
 
 The runtime system has a "boot loader" mode that will bootstrap an executable
-from a boot-file list and a collection of pre-compiled bin files.
+from a boot-file list and a collection of pre-compiled binfiles.
