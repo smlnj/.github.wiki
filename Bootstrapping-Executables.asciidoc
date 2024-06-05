@@ -5,20 +5,39 @@
 
 == Overview
 
-This page explains the underlying steps that are used to build an executable
+This page documents the underlying steps that are used to build an executable
 program from *SML* sources.  This method is used both to bootstrap the initial
 interactive system as part of building the system from scratch, as well as
-by the `ml-build` command that is used to create executable programs from
+in the *ml-build* command that is used to create executable programs from
 source code.
 
 == Batch Compilation
 
-== The `BOOTLIST`
+The *cmb-make* script (in the `system` directory) and the *ml-build* script
+(part of the standard *SML/NJ* installation) compile *SML* code in "batch"
+mode (as opposed the compiling the code in the REPL).  The result of batch
+compilation is a collection of
+https://github.com/smlnj/.github/wiki/Binfile-Format-and-Linking[binfiles]
+and a boot-list file that specifies how to link the binfiles.
 
-The batch compilation process produces a boot-list file (usually named `BOOTLIST`)
-that specifies the order in which the compiled binfiles should be loaded and
-what the dependencies are.  The file consists of a sequence of entries in the
-order in which they should be loaded.  The entries have the following syntax:
+== The Boot-List File Format
+
+Boot-list files are line-oriented text files.  The first line of the file has
+the format
+
+> `%` _num-specs_ _max_line_len_
+
+which specifies the number of specifications and the maximum length of
+any line in the file (not counting the terminating newline).  There are
+two forms of specifications: the line that specifies the runtime-system
+Persistent ID (RTPID) and the binfile specifications.  The RTPID is
+specified as a line of the form
+
+> `#` _pid_
+
+where _pid_ is a 32-digit (16-byte) hexadecimal number.  The other lines in
+boot-list file specify binfiles to be linked in their link order.  These
+lines have the form
 
 > _filename_ [ `@` _offset_ [ `:` _desc_ ] ]
 
