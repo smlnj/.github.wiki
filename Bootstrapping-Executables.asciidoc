@@ -15,7 +15,10 @@ source code.
 
 == The `BOOTLIST`
 
-Entries in the boot-file list have the following syntax:
+The batch compilation process produces a boot-list file (usually named `BOOTLIST`)
+that specifies the order in which the compiled binfiles should be loaded and
+what the dependencies are.  The file consists of a sequence of entries in the
+order in which they should be loaded.  The entries have the following syntax:
 
 > _filename_ [ `@` _offset_ [ `:` _desc_ ] ]
 
