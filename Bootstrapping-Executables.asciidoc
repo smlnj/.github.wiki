@@ -52,3 +52,5 @@ name of the source file being loaded.
 
 The runtime system has a "boot loader" mode that will bootstrap an executable
 from a boot-file list and a collection of pre-compiled binfiles.
+The boot loaded is invoked by specifying `@SMLboot=bootlist` as a command-line
+option to the *sml* command.
