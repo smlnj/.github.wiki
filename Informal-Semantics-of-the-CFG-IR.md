@@ -154,8 +154,7 @@ The **CFG** IR has two main types:
   list.
 
 * `GOTO(lab, args, tys)` transfers control to the label `lab` with arguments
-  `args` using the calling convention specified by `cc`.  The `tys` are the types
-   of the arguments list.
+  `args`.  The `tys` are the types of the arguments list.
 
 * `SWITCH(arg, cases)` evaluates `arg` to an integer in the range
   `0..length(cases)-1` and then dispatches control to the specified case.
@@ -314,5 +313,4 @@ or raise exceptions.
   `arg` (0-based).  The selected value should a valid SML value; *i.e.*,
   either a pointer or a tagged integer.
 
-* `OFFSET{idx, arg}` extracts the `idx`th element from the record specified by
-  `arg` (0-based).
+* `OFFSET{idx, arg}` unused.
