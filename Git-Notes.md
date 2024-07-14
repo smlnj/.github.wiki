@@ -3,6 +3,10 @@ the **SML/NJ** development branch.
 
 ## Checkout
 
+``` bash
+git clone --recurse-submodules git@github.com:smlnj/smlnj.git
+```
+
 ## Update a copy of the repository
 
 ## Update the LLVM submodule to the latest version
@@ -10,7 +14,7 @@ the **SML/NJ** development branch.
 Switch to the submodule directory and then update to the
 latest version.  Then we have to commit and push the submodule.
 
-``` shell
+``` bash
 # switch to the submodule directory
 cd runtime/llvm
 
