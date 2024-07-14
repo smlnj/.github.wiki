@@ -1,0 +1,76 @@
+:Author: John Reppy
+:Date: 2024-07-07
+:stem: asciimath
+:source-highlighter: pygments
+
+This page documents the steps required to build a release of the development
+version of the **SML/NJ** system.  The parts related to uploading the
+release for distribution assume access to the University of Chicago
+Computer Science Department's systems.
+
+== Conventions
+
+In the discussion below, we use ``__$VERSION__`` to represent the release version in
+question (*e.g.*, `2024.2`), ``__$VERSION__`` to represent the release date
+(*e.g.*, `July 7, 2024`), ``__$ARCH__`` to represent the host architecture
+(*e.g.*, `amd64`), and ``__$OS__`` to represent the host operating system
+(*e.g.*, `unix`).
+
+We also use ``__$ROOTDIR__`` to refer to the root of a clone of the
+https://github.com/smlnj/smlnj[development repository].
+
+== Instructions
+
+The main steps in building a release are as follows:
+
+. Clone a fresh copy of the repository
+
+. Download the bin files for the previous version and then build
+  the system.
+
+. Download the bin files for the previous version
+
+. Create the directory on the University of Chicago servers
+  to contain the release;
+  *i.e.*, ``/stage/web_static/htdocs/dist/working/__$VERSION__``.
+
+. Write the ``__$VERSION__-README.adoc`` file and commit it.
+  Also update the `HISTORY.txt` file.
+
+== Detailed Instructions
+
+. Clone a fresh copy of the repository
++
+[source,shell]
+----
+git clone --recurse-submodules git@github.com:smlnj/smlnj.git
+----
+
+. Download the bin files for the previous version
++
+[source,shell]
+----
+cd smlnj
+curl -O https://smlnj.org/dist/working/2024.1/boot.amd64-unix.tgz
+----
+
+. Build the system with cross-compilation support
++
+[source,shell]
+----
+build.sh -dev
+----
+
+=== Building `.bin` Files
+
+[source,shell]
+----
+echo $VERSION > config/version
+echo $DATE > config/releasedate
+----
+
+[source,shell]
+----
+cmb-make ../bin/sml
+makeml
+----

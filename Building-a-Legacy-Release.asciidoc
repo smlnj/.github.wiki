@@ -22,7 +22,8 @@ https://github.com/smlnj/legacy[legacy repository].
 
 The main steps in building a release are as follows:
 
-. Create the directory to contain the release;
+. Create the directory on the University of Chicago servers
+  to contain the release;
   *i.e.*, ``/stage/web_static/htdocs/dist/working/__$VERSION__``.
 
 . Write the ``__$VERSION__-README.adoc`` file and commit it.
@@ -32,9 +33,6 @@ The main steps in building a release are as follows:
   all the architectures and create tarballs from them.
   Copy these tarballs to the ``dist/working/__$VERSION__`` directory
   created in the first step.
-
-. Export source directories and create tarballs and transfer them to
-  the distribution directory.
 
 . Create installers for **macOS** and **Windows**. Add these to the
   distribution directory.

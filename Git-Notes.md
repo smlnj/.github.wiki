@@ -1,0 +1,29 @@
+This document collects together some common **git** patterns that we use to manage
+the **SML/NJ** development branch.
+
+## Checkout
+
+## Update a copy of the repository
+
+## Update the LLVM submodule to the latest version
+
+Switch to the submodule directory and then update to the
+latest version.  Then we have to commit and push the submodule.
+
+``` shell
+# switch to the submodule directory
+cd runtime/llvm
+
+# checkout the main branch
+git checkout main
+
+# pull the latest version
+git pull
+
+# switch back to the parent repo
+cd ../..
+
+# update the parent repo
+git commit -a -m "update version of code generator submodule"
+git push
+```
