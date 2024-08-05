@@ -41,3 +41,9 @@ that we get any changes to the submodule.
 ```bash
 git pull --recurse-submodules
 ```
+
+## Adding a new version of LLVM as a submodule
+
+```bash
+git submodule add https://github.com/smlnj/smlnj-llvm-18.1.git llvm18
+```
