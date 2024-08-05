@@ -11,10 +11,13 @@ git clone --recurse-submodules git@github.com:smlnj/smlnj.git
 
 Switch to the submodule directory and then update to the
 latest version.  Then we have to commit and push the submodule.
+Note that the name of the *LLVM* submodule
+changes over time as we update the version of *LLVM* that
+we are using.
 
 ```bash
 # switch to the submodule directory
-cd runtime/llvm
+cd runtime/llvm10
 
 # checkout the main branch
 git checkout main
