@@ -68,7 +68,20 @@ The **CFG** IR has two main types:
 * Statements (`stm`), which are extended basic blocks with operations
   for allocation, updates, and control flow.
 
-## The Semantics of CFG Statements
+### CFG Types
+
+The type system for CFG is very minimal; it has the following five forms.
+
+* `LABt` is the type of code labels
+* `PTRt` is the type of pointers to ML values, but is also used as the
+  type of uniform ML values (*e.g.*, for datatype values).
+* `TAGt` is the type of tagged integer/word values
+* `NUMt{sz}` is the type of native (untagged) integer/word values, where `sz` is
+  the number of bits in the representation.
+* `FLTt{sz}` is the type of native (unboxed) floating-point values, where `sz` is
+  the number of bits in the representation.
+
+### The Semantics of CFG Statements
 
 * `LET(e, (x, ty), stm)` evaluates the expression `e` and binds the result to `x`
   in the continuation `stm`.
@@ -182,7 +195,7 @@ The **CFG** IR has two main types:
 
 * `RCC{reentrant, linkage, proto, args, results, live, k}`
 
-## The Semantics of CFG Expressions
+### The Semantics of CFG Expressions
 
 CFG expressions are *pure* in that they do not allocate or modify memory,
 or raise exceptions.
