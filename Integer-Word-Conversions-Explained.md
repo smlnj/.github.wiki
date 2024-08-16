@@ -25,22 +25,22 @@ The five basic conversion operators are as follows (in all cases,
 we assume that `n >= m`, but note that the order of the arguments
 varies):
 
-* `COPY`(m,n) -- copy (*i.e.*, zero-extend) an m-bit value to an n-bit
+* `COPY`(m,n) &mdash; copy (*i.e.*, zero-extend) an m-bit value to an n-bit
   value.  The operation `COPY`(n,n) is the identity
   function on n-bit values.
 
-* `EXTEND`(m,n) -- sign extend an m-bit value to a n-bit value.
+* `EXTEND`(m,n) &mdash; sign extend an m-bit value to a n-bit value.
   Note that it may be helpful to also distinguish
   between extending signed and unsigned values, since
   the former may be in 2's complement form.
 
-* `TRUNC`(n,m)  -- truncate an n-bit value to an m-bit value.
+* `TRUNC`(n,m) &mdash; truncate an n-bit value to an m-bit value.
 
-* `TEST`(n,m)   -- map an n-bit, 2's complement signed value to an
+* `TEST`(n,m) &mdash; map an n-bit, 2's complement signed value to an
   m-bit, 2's complement signed value;
   raise `Overflow` if the value is too large.
 
-* `TESTU`(n,m)  -- map an unsigned n-bit value to an m-bit 2's
+* `TESTU`(n,m) &mdash; map an unsigned n-bit value to an m-bit 2's
   complement value; raise `Overflow` if the value
   is too large.
 
@@ -56,10 +56,12 @@ primops -- `TEST_INF`, etc. -- for conversions involving `IntInf.int`)
 Most conversions where the sizes are the same can be simplified to the
 identity:
 
->  `COPY`(n,n)     => `IDENTITY`
->  `TEST`(n,n)     => `IDENTITY`
->  `EXTEND`(n,n)   => `IDENTITY`
->  `TRUNC`(n,n)    => `IDENTITY`
+```
+  COPY(n,n)   => IDENTITY
+  TEST(n,n)   => IDENTITY
+  EXTEND(n,n) => IDENTITY
+  TRUNC(n,n)  => IDENTITY
+```
 
 Note, however, that this property does not hold for the `TESTU` operator.
 
@@ -70,18 +72,18 @@ and `Word` types are 31-bits, then the translation of conversion operations
 in the Word32 structure is given by:
 
 ```
-  toLargeInt    => TESTU(32,*)
-  toLargeIntX   => EXTEND(32,*)           = COPY(32,32)
-  fromLargeInt  => TESTU(*,32)
+  toLargeInt    => TESTU(32,∞)
+  toLargeIntX   => EXTEND(32,∞)
+  fromLargeInt  => TESTU(∞,32)
   toInt         => TESTU(32,31)
   toIntX        => TEST(32,31)
   fromInt       => EXTEND(31,32)
-  toLargeWord   => COPY(32,32)
-  toLargeWordX  => EXTEND(32,32)          = COPY(32,32)
-  fromLargeWord => TRUNC(32,32)           = COPY(32,32)
+  toLargeWord   => COPY(32,32)   => IDENTITY
+  toLargeWordX  => EXTEND(32,32) => IDENTITY
+  fromLargeWord => TRUNC(32,32)  => IDENTITY
 ```
 
-And if LargeInt was Int32, then the operations in Word8 would be
+And if `LargeInt` is `Int32`, then the operations in Word8 are
 
 ```
   toLargeInt    => COPY(8,32)
@@ -114,7 +116,6 @@ simple algebra:
 
 ```
   EXTEND(n,p) o COPY(m,n)       == COPY(m,p)   if (n > m)
-                                == EXTEND(m,p) if (n = m)
 
   TRUNC(n,p) o COPY(m,n)        == COPY(m,p)   if (p >= m)
                                 == TRUNC(m,p)  if (p < m)
@@ -125,8 +126,6 @@ simple algebra:
   TESTU(n,p) o COPY(m,n)        == COPY(m,p)   if (p >= m)
                                 == TESTU(m,p)  if (p < m)
 
-  COPY(n,p) o EXTEND(m,n)       == EXTEND(m,p) if (n = p)
-
   TRUNC(n,p) o EXTEND(m,n)      == EXTEND(m,p) if (p >= m)
                                 == TRUNC(m,p)  if (p < m)
 
@@ -135,12 +134,6 @@ simple algebra:
 
   TESTU(n,p) o EXTEND(m,n)      == EXTEND(m,p) if (p >= m)
                                 == TESTU(m,p)  if (p < m)
-
-  COPY(n,p) o TRUNC(m,n)        == TRUNC(m,p)  if (n = p)
-
-  COPY(n,p) o TEST(m,n)         == TEST(m,p)   if (n = p)
-
-  COPY(n,p) o TESTU(m,n)        == TESTU(m,p)  if (n = p)
 ```
 
 For example, consider:
@@ -148,7 +141,7 @@ For example, consider:
   Word.toInt o Word.fromLargeWord o Word8.toLargeWord
 ```
 
-This translates to:
+Assuming a 31-bit default `word` type, this code translates to:
 ``` sml
   TESTU(31,31) o TRUNC(32,31) o COPY(8,32)
 ```
