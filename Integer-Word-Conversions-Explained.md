@@ -22,46 +22,51 @@ operators are easy to define and can be used to simplify composition
 of conversion operations.
 
 The five basic conversion operators are as follows (in all cases,
-we assume that (n >= m):
+we assume that `n >= m`, but note that the order of the arguments
+varies):
 
-  `COPY`(m,n)   -- copy (i.e., zero-extend) an m-bit value to an n-bit
-                   value.  The operation `COPY`(n,n) is the identity
-                   function on n-bit values.
+* `COPY`(m,n) -- copy (*i.e.*, zero-extend) an m-bit value to an n-bit
+  value.  The operation `COPY`(n,n) is the identity
+  function on n-bit values.
 
-  `EXTEND`(m,n) -- sign extend an m-bit value to a n-bit value.
-                   Note that it may be helpful to also distinguish
-                   between extending signed and unsigned values, since
-                   the former may be in 2's complement form.
+* `EXTEND`(m,n) -- sign extend an m-bit value to a n-bit value.
+  Note that it may be helpful to also distinguish
+  between extending signed and unsigned values, since
+  the former may be in 2's complement form.
 
-  `TRUNC`(n,m)  -- truncate an n-bit value to an m-bit value.
+* `TRUNC`(n,m)  -- truncate an n-bit value to an m-bit value.
 
-  `TEST`(n,m)   -- map an n-bit, 2's complement signed value to an
-                   m-bit, 2's complement signed value;
-                   raise `Overflow` if the value is too large.
+* `TEST`(n,m)   -- map an n-bit, 2's complement signed value to an
+  m-bit, 2's complement signed value;
+  raise `Overflow` if the value is too large.
 
-  `TESTU`(n,m)  -- map an unsigned n-bit value to an m-bit 2's
-                   complement value; raise `Overflow` if the value
-                   is too large.
+* `TESTU`(n,m)  -- map an unsigned n-bit value to an m-bit 2's
+  complement value; raise `Overflow` if the value
+  is too large.
 
 `COPY` and `EXTEND` are used to go from small values to large, while
 `TRUNC`, `TEST`, and `TESTU` are are used to go from large values to
 small.  The operators `COPY`, `EXTEND`, and `TRUNC` are "pure," while
-`TEST` and `TESTU` may raise `Overflow`.  We use `*` for *m* or *n* to
-denote arbitrary precision integers (IntInf.int).
+`TEST` and `TESTU` may raise `Overflow`.  We use ∞ for *m* or *n* to
+denote arbitrary precision integers (`IntInf.int`).
 
 (Note: the **SML/NJ** implementation has a second set of
 primops -- `TEST_INF`, etc. -- for conversions involving `IntInf.int`)
 
-Conversions where the sizes are the same can be simplified to copies:
+Most conversions where the sizes are the same can be simplified to the
+identity:
 
-  TEST(n,n)     == COPY(n,n)    Note: this rewrite does not apply to TESTU
-  EXTEND(n,n)   == COPY(n,n)
-  TRUNC(n,n)    == COPY(n,n)
+>  `COPY`(n,n)     => `IDENTITY`
+>  `TEST`(n,n)     => `IDENTITY`
+>  `EXTEND`(n,n)   => `IDENTITY`
+>  `TRUNC`(n,n)    => `IDENTITY`
+
+Note, however, that this property does not hold for the `TESTU` operator.
 
 ### Examples
 
-Assuming that LargeInt is aribitrary precision and the default Int
-and Word types are 31-bits, then the translation of conversion operations
+Assuming that `LargeInt` is aribitrary precision and the default `Int`
+and `Word` types are 31-bits, then the translation of conversion operations
 in the Word32 structure is given by:
 
 ```
