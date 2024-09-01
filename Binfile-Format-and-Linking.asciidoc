@@ -14,10 +14,9 @@ https://github.com/smlnj/.github/wiki/Bootstrapping-Executables[boot
 strapping process] and the compiler.
 
 The *binfile* format was designed by Matthias Blume and was originally
-documented in the source code (`compiler/Execution/binfile/binfile.sml`
-and `runtime/kernel/boot.c`).  It was simplified by removing the
+documented in the source code.  The file format was simplified by removing
 support for multiple code objects in SML/NJ Version 110.99.
-It has been further modified for 2021.1 to include an more structured
+It has been further modified for 2021.1 to include a more structured
 file header (described below).
 
 == Binfile Format Description
