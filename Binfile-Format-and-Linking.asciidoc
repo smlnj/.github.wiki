@@ -8,8 +8,9 @@
 This document describes the format of **binfiles**, which are used to
 store static environment and machine code produced by compilation,
 and the linking conventions. Binfiles are produced by the compiler
-and are loaded by both the
-https://github.com/smlnj/.github/wiki/Binfile-Format-and-Linking[boot
+(see `Execution/binfile/binfile.{sig,sml}`) and are read by both the
+runtime system during the
+https://github.com/smlnj/.github/wiki/Bootstrapping-Executables[boot
 strapping process] and the compiler.
 
 The *binfile* format was designed by Matthias Blume and was originally
@@ -22,21 +23,25 @@ file header (described below).
 == Binfile Format Description
 
 The *binfile* format is a machine-independent container format.  The
-integer fields (lengths _etc._) are 32-bit integers in big-endian
-format.  It consists of a header followed by the payload.
-The structure of a *binfile* is as follows:
+integer fields (lengths _etc._) are unsigned 32-bit integers in big-endian
+format.  It consists of a header followed by the payload, which consists
+of a series of contiguous blocks.  The structure of a *binfile* is as follows:
 
 [cols=">6m,>1m,<30a",options="header"]
 |====
 |       Start | Size | Description
 |           0 |    h | File header as described below.
-|           h |    l | pickle of exported lambda-expr. (`l == lambdaSzB`)
+|           h |    l | pickle of exported lambda expressions. (`l == lambdaSzB`)
 |         l+h |    g | GUID area (`g == guid`)
 |       g+l+h |    p | padding (`p == pad`)
 |     p+g+l+h |    c | code area (`c == codeSzB`)
 |   c+p+g+l+h |    e | pickle of static environment (`e == envSzB`)
 | e+c+p+g+l+h |    - | end of file
 |====
+
+The sizes of the various blocks (_e.g._, `guid` or `codeSzB`)
+is given in the header as described below.  Note that the exported lambda
+expressions block is always empty (_i.e._, `lambdaSzb == 0`).
 
 === Old-style Header Layout
 
@@ -58,8 +63,8 @@ the size in bytes, and the third column describes the purpose of the field.
 |    44   |    4 | size of code area in bytes (`codeSzB`)
 |    48   |    4 | size of pickled environment in bytes (`envSzB`)
 |    52   |    i | import trees (`i == importSzB`)
-|  i+52   |   ex | export pids (`ex == 16 * exportCnt`; __i.e.__, 0 or 16)
-| ex+i+52 |   cm | CM info (``cm == cmInfoSzB``)
+|  52+i   |   ex | export pids (`ex == 16 * exportCnt`; __i.e.__, 0 or 16)
+| 52+i+ex |   cm | CM info (``cm == cmInfoSzB``)
 |====
 
 The first 16-bytes of the header contain the so-called "magic string," which
@@ -74,15 +79,15 @@ PIDs, where the first one is the static PID and the second is the unused lambda 
 Starting with version 2021.1, the 16-byte magic string has been replaced with a
 40-byte file identifier and version information.
 --
-  * The first eight bytes is the file kind, which is the string `"BinFile "`.
+  * The first eight bytes is the file kind, which is the ASCII string `"BinFile "`.
   * The next four bytes is a file-format version number that is formed by taking
     the date of the version as an eight-digit hexidecimal number (__YYYYMMDD__).
-  * The next 12 bytes are a space-padded string that specified the architecture
+  * The next 12 bytes are a space-padded ASCII string that specifies the architecture
     (as previously specified in the magic string).
-  * The last 16 bytes are a space-padded string that specified the **SML/NJ**
+  * The last 16 bytes are a space-padded ASCII string that ASCII  the **SML/NJ**
     version number (as previously specified in the magic string).  The format of
-    the version number is a sequence of two or three version numbers separated
-    by periods followed by an optional suffix (__e.g.__, `"2021.1-rc1"`)
+    the version number is a sequence of two or three decimal numbers separated
+    by periods followed by an optional suffix (__e.g.__, `"2021.1-rc1"`).
 --
 
 The new file layout is as follows:
@@ -103,8 +108,8 @@ The new file layout is as follows:
 |    64   |    4 | size of code area in bytes (`codeSzB`)
 |    68   |    4 | size of pickled environment in bytes (`envSzB`)
 |    72   |    i | import trees (`i == importSzB`)
-|  i+72   |   ex | export pids (`ex == 16 * exportCnt`; __i.e.__, 0 or 16)
-| ex+i+72 |   cm | CM info (``cm == cmInfoSzB``)
+|  72+i   |   ex | export pids (`ex == 16 * exportCnt`; __i.e.__, 0 or 16)
+| 72+i+ex |   cm | CM info (``cm == cmInfoSzB``)
 |====
 
 Also note that for the time being, both the old and new header formats are
@@ -147,13 +152,13 @@ serialized tree.
 ==== Packed Integers
 
 Integer values in the import tree area (lengths and selectors) are
-written in "packed" integer format. In particular, this means that
-Values in the range `0..127` are represented by only one byte.
-Conceptually, the following pickling routine is used:
+unsigned and are written in "packed" integer format. In particular,
+this means that values in the range `0..127` are represented by
+only one byte.  Conceptually, the following pickling routine is used:
 
 [source,c]
 ----------
-void recur_write_ul (unsigned long l, FILE *file)
+void recur_write_ul (uint32_t l, FILE *file)
 {
     if (l != 0) {
 	recur_write_ul (l >> 7, file);
@@ -161,7 +166,7 @@ void recur_write_ul (unsigned long l, FILE *file)
     }
 }
 
-void write_ul (unsigned long l, FILE *file)
+void write_ul (uint32_t, FILE *file)
 {
     recur_write_ul (l >> 7, file);
     putc (l & 0x7f, file);
@@ -171,7 +176,8 @@ void write_ul (unsigned long l, FILE *file)
 === Export PIDs
 
 A *binfile* has zero or one exports.  If present, the export is identified
-by a 16-byte *PID*. Thus, the size (`ex`) of the exports is `0` or `16` bytes.
+by a 16-byte *PID*. Thus, the size (`ex`) of the exports is either
+`0` or `16` bytes.
 
 === Code Area Format Description
 
