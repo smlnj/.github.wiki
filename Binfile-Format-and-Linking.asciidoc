@@ -7,15 +7,17 @@
 
 This document describes the format of **binfiles**, which are used to
 store static environment and machine code produced by compilation,
-and the linking conventions.
+and the linking conventions. Binfiles are produced by the compiler
+and are loaded by both the
+https://github.com/smlnj/.github/wiki/Binfile-Format-and-Linking[boot
+strapping process] and the compiler.
 
 The *binfile* format was designed by Matthias Blume and was originally
 documented in the source code (`compiler/Execution/binfile/binfile.sml`
 and `runtime/kernel/boot.c`).  It was simplified by removing the
 support for multiple code objects in SML/NJ Version 110.99.
-It has been further modified for 2021.1 to include an initial file
-identifier and more structured version information (including a
-proper version).  The current version of the new format is `20211123`.
+It has been further modified for 2021.1 to include an more structured
+file header (described below).
 
 == Binfile Format Description
 
@@ -89,9 +91,9 @@ The new file layout is as follows:
 |====
 |   Start | Size | Description
 |     0   |    8 | file kind (`"BinFile "`)
-|     8   |    4 | version number (date in YYYYMMDD format using hex digits)
+|     8   |    4 | file-format version, which is an eight-digit hexidecimal number encoding a date in YYYYMMDD format.
 |    12   |   12 | architecture as a space padded string (e.g., `"AMD64       "`).
-|    24   |   16 | version number as a space-padded string (e.g., `"2021.1-rc1      "`).
+|    24   |   16 | SML/NJ version as a space-padded string (e.g., `"2021.1-rc1      "`).
 |    40   |    4 | number of import values (`importCnt`)
 |    44   |    4 | number of exports (`exportCnt`; always 0 or 1)
 |    48   |    4 | size of import tree area in bytes (`importSzB`)
@@ -107,6 +109,8 @@ The new file layout is as follows:
 
 Also note that for the time being, both the old and new header formats are
 supported.  At some point, the old format will be deprecated.
+
+The current file-format version is `20211123`.
 
 === Import Tree Format Description
 
