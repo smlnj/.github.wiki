@@ -135,12 +135,6 @@ datatype tree = NODE of (int * tree) list
 where leaves have the form `NODE []` and the integers specify
 indices into the record structure that represents the module.
 
-The trees are serialized in a left-to-right preorder traversal.
-tree node stem:[tt"NODE"[(n_1, k_1), ... (n_m, k_m)\]] is serialized
-as stem:[m n_1 k_1 ... n_m k_m], where stem:[m] and the stem:[n_i]
-are packed integers (see below) and the stem:[k_i] are the serialized
-subtrees.
-
 Leaves in this tree have the form `NODE []`.  Trees are serialized
 in a left-to-right preorder; `NODE l` is represented by the integer
 `n` (where `n` is the length of `l`) followed by `n` serialized
