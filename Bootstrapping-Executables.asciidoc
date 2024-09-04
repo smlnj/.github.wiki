@@ -143,7 +143,7 @@ fun buildImportRecord (nImports, pidTrees) = let
 
 The current handling of binfiles that are part of an archive is
 inefficient, since the archive file is opened and closed for
-each individual binfile.  One the other hand, one has to be careful
+each individual binfile.  On the other hand, one has to be careful
 to limit the number of open files.  Since we have a complete list of
 the files that we need to read from (_i.e._, the boot-list file),
 we can implement a cache of open files using the
