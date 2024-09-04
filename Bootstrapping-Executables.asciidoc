@@ -49,11 +49,18 @@ messages, but does not affect the loading process.  It typically includes
 both the filename and the offset, as well as the name of the source
 file being loaded.
 
+Q: Can the RTPID specification appear on any line of the file after the first?
+
+Q: Is it possible to have a binfile specification line with a _desc_ but not _offset_?
+That is of the form:
+
+> _filename_ `:` _desc_
+
 == Bootstrapping
 
 The runtime system has a "boot loader" mode that will bootstrap an executable
 from a boot-file list and a collection of pre-compiled binfiles.
-The boot loaded is invoked by specifying `@SMLboot=bootlist` as a command-line
+The boot loader is invoked by specifying `@SMLboot=bootlist` as a command-line
 option to the *sml* command.
 
 The process of bootstrapping is an iteration over the specifications in
