@@ -91,6 +91,8 @@ objects; the RTPID is mapped to the representation of the `Assembly` structure.
 
 === Loading a Binfile
 
+Q: This second "Loading a Binfile" header seems to be redundant.
+
 Recall that a binfile specification has a filename and optional offset.
 The bootstrap loader processes each binfile specification as follows:
 
