@@ -52,7 +52,7 @@ file being loaded.
 Q: Can the RTPID specification appear on any line of the file after the first?
 
 Q: Is it possible to have a binfile specification line with a _desc_ but no _offset_?
-That is of the form:
+That is, of the form:
 
 > _filename_ `:` _desc_
 
