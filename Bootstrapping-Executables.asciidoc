@@ -8,7 +8,7 @@
 This page documents the underlying steps that are used to build an executable
 program from *SML* sources.  This method is used both to bootstrap the initial
 interactive system as part of building the system from scratch, as well as
-in the *ml-build* shell script (in the bin directory) that is used to create executable programs from
+in the *ml-build* shell script (in the `bin` directory) that is used to create executable programs from
 source code.
 
 == Batch Compilation
