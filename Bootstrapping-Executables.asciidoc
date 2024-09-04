@@ -73,7 +73,8 @@ implements the linkage to the runtime system.
 
 Q: What does "registers the result" mean? Does it mean binding a result pid specified in the bin
 file to the dynamic object produced by executing the code in the "top-level dynamic environment"?
-What happens if the binfile does not specify a result pid?
+What happens if the binfile does not specify a output pid [see step 6 of the second "Loading a Binfile"
+below]?  What is an example where a binfile does not have an output code?
 
 === Loading a Binfile
 
