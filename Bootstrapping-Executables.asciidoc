@@ -121,7 +121,7 @@ and `select(obj, i)` selects the `i`th component of the record `obj`.
 
 [source,sml]
 ------------
-fun buildImports (nImports, pidTrees) = let
+fun buildImportRecord (nImports, pidTrees) = let
       fun doPair (n, (pid, tree)) = let
             val obj = lookup pid
             fun doTree (n, NODE[], obj) = (addImport(n, obj); n+1)
