@@ -66,7 +66,7 @@ option to the *sml* command.
 The process of bootstrapping is an iteration over the specifications in
 the boot-list file.
 
-For each entry, the loader reads the specified binfile, resolves its imports,
+For each entry, the loader reads the specified binfile, resolves its imports as explained below,
 executes the code, and then registers the result.  In the special case of the RTPID
 specification, the loader binds the RTPID to the `Assembly` structure that
 implements the linkage to the runtime system.
