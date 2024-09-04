@@ -18,7 +18,7 @@ The *cmb-make* script (in the `system` directory) and the *ml-build* script
 mode (as opposed the compiling the code in the REPL).  The result of batch
 compilation is a collection of
 https://github.com/smlnj/.github/wiki/Binfile-Format-and-Linking[binfiles]
-and a boot-list file that specifies how to link the binfiles.
+and a boot-list file that specifies the order in which to link the binfiles.
 
 == The Boot-List File Format
 
