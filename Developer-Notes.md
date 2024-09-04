@@ -45,6 +45,10 @@ the **SML/NJ** implementation.
 * [[Runtime Representations]]
   -- describes the runtime representation of **SML** values.
 
+* [[Bootstrapping Executables|Bootstrapping-Executables]]
+  -- describes the process of bootstrapping an executable program from
+  a list of binfiles.
+
 * [[Binfile Format and Linking|Binfile-Format-and-Linking]]
   -- describes the layout of the *binfiles* that are used to hold the
   results of compilation.

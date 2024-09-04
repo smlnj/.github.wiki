@@ -35,9 +35,11 @@ specified as a line of the form
 
 > `#` _pid_
 
-where _pid_ is a 32-digit (16-byte) hexadecimal number.  The other lines in
-boot-list file specify binfiles to be linked in their link order.  These
-lines have the form
+where _pid_ is a 32-digit (16-byte) hexadecimal number.footnote:[
+  Note that the RTPID does not have to appear at the beginning of
+  boot-list file.
+]  The other lines in the boot-list file specify binfiles to be
+linked in their link order.  These lines have the form
 
 > _filename_ [ `@` _offset_ [ `:` _desc_ ] ]
 
@@ -49,13 +51,6 @@ messages, but does not affect the loading process.  It typically includes
 both the filename and the offset, as well as the name of the source
 file being loaded.
 
-Q: Can the RTPID specification appear on any line of the file after the first?
-
-Q: Is it possible to have a binfile specification line with a _desc_ but no _offset_?
-That is, of the form:
-
-> _filename_ `:` _desc_
-
 == Bootstrapping
 
 The runtime system has a "boot loader" mode that will bootstrap an executable
@@ -66,15 +61,10 @@ option to the *sml* command.
 The process of bootstrapping is an iteration over the specifications in
 the boot-list file.
 
-For each entry, the loader reads the specified binfile, resolves its imports as explained below,
-executes the code, and then registers the result.  In the special case of the RTPID
-specification, the loader binds the RTPID to the `Assembly` structure that
-implements the linkage to the runtime system.
-
-Q: What does "registers the result" mean? Does it mean binding a result pid specified in the bin
-file to the dynamic object produced by executing the code in the "top-level dynamic environment"?
-What happens if the binfile does not specify a output pid [see step 6 of the second "Loading a Binfile"
-below]?  What is an example where a binfile does not have an output code?
+For each entry, the loader reads the specified binfile, resolves its imports as
+explained below, executes the code, and then binds the output PID to the result.
+In the special case of the RTPID specification, the loader binds the RTPID
+to the `Assembly` structure that implements the linkage to the runtime system.
 
 === Loading a Binfile
 
@@ -88,10 +78,6 @@ is a heap object representing the resulting module.footnote:[
 ]
 The bootstrap loader maintains a table that maps the output PIDS to these heap
 objects; the RTPID is mapped to the representation of the `Assembly` structure.
-
-=== Loading a Binfile
-
-Q: This second "Loading a Binfile" header seems to be redundant.
 
 Recall that a binfile specification has a filename and optional offset.
 The bootstrap loader processes each binfile specification as follows:
