@@ -71,6 +71,10 @@ executes the code, and then registers the result.  In the special case of the RT
 specification, the loader binds the RTPID to the `Assembly` structure that
 implements the linkage to the runtime system.
 
+Q: What does "registers the result" mean? Does it mean binding a result pid specified in the bin
+file to the dynamic object produced by executing the code in the "top-level dynamic environment"?
+What happens if the binfile does not specify a result pid?
+
 === Loading a Binfile
 
 As discussed https://github.com/smlnj/.github/wiki/Binfile-Format-and-Linking[elsewhere],
