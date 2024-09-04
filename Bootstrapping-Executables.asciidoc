@@ -44,9 +44,10 @@ lines have the form
 where _filename_ is the name of the binfile, _offset_ is an optional
 offset into the binfile (for stable libraries), and _desc_ is the
 optional name of the object being loaded.  The _offset_ defaults to 0
-and the _desc_ defaults to _filename_.  Note that the _desc_ field
-typically includes both the filename and the offset, as well as the
-name of the source file being loaded.
+and the _desc_ defaults to _filename_.  The _desc_ field is used for
+messages, but does not affect the loading process.  It typically includes
+both the filename and the offset, as well as the name of the source
+file being loaded.
 
 == Bootstrapping
 
