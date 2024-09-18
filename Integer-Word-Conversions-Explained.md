@@ -34,7 +34,8 @@ varies):
   between extending signed and unsigned values, since
   the former may be in 2's complement form.
 
-* `TRUNC`(n,m) &mdash; truncate an n-bit value to an m-bit value.
+* `TRUNC`(n,m) &mdash; truncate an n-bit value to an m-bit value; *i.e.*,
+  discard the high-order `n-m` bits.
 
 * `TEST`(n,m) &mdash; map an n-bit, 2's complement signed value to an
   m-bit, 2's complement signed value;
@@ -83,7 +84,7 @@ in the Word32 structure is given by:
   fromLargeWord => TRUNC(32,32)  => IDENTITY
 ```
 
-And if `LargeInt` is `Int32`, then the operations in Word8 are
+And if `LargeInt` is `Int32`, then the operations in the `Word8` structure are
 
 ```
   toLargeInt    => COPY(8,32)
