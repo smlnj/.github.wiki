@@ -3,8 +3,8 @@ support code generation for **SML/NJ**.  We have extended **LLVM** with
 a new calling convention, called "Jump with Arguments" (**JWA**), that
 allows for the continuation-passing, closure-passing style used in the
 **SML/NJ** backend.  The **JWA** calling convention was originally developed
-for [**Manticore**](http://manticore.cs.uchicago.edu) and was desribed in
-the 2018 paper [*Compiling with Continuations and LLVM*](https://doi.org/10.4204/EPTCS.285.5)).
+for [**Manticore**](http://manticore.cs.uchicago.edu) and was described in
+the 2018 EPTCS paper [*Compiling with Continuations and LLVM*](https://doi.org/10.4204/EPTCS.285.5)).
 There is also an [IFL 2020](https://dl.acm.org/doi/10.1145/3462172.3462191)
 paper that describes the design and implementation of the LLVM code generator.
 
