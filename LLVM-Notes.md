@@ -4,8 +4,9 @@ This document describes the plan for replacing the **MLRISC** backend
 with an **LLVM** backend.  It includes instructions for how to patch
 **LLVM** to support the "Jump with Arguments" (**JWA**) calling convention that
 was developed to support continuation-passing, closure-passing
-style (see [Compiling with Continuations and LLVM](https://doi.org/10.4204/EPTCS.285.5)
-for more details.
+style (see [Compiling with Continuations and LLVM](https://doi.org/10.4204/EPTCS.285.5))
+for more details.  There is also an [IFL 2020](https://dl.acm.org/doi/10.1145/3462172.3462191)
+paper that describes the design and implementation of the LLVM code generator.
 
 ## Basic architecture
 
