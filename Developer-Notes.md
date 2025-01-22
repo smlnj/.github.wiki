@@ -65,7 +65,7 @@ the **SML/NJ** implementation.
   for the various architectures supported by **SML/NJ** (including machines
   that are no longer supported).
 
-* [[Patching LLVM for SMLNJ]]
+* [[Patching LLVM for SML/NJ]]
   -- this document describes the source-code edits required to modify **LLVM**
   for use as a code generator for **SML/NJ**.
 
