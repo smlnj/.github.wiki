@@ -8,6 +8,9 @@ style (see [Compiling with Continuations and LLVM](https://doi.org/10.4204/EPTCS
 for more details.  There is also an [IFL 2020](https://dl.acm.org/doi/10.1145/3462172.3462191)
 paper that describes the design and implementation of the LLVM code generator.
 
+This document has been superseded by [[Patching LLVM for SML/NJ]]
+
+
 ## Basic architecture
 
 We want to preserve the "on-the-fly" code generation behavior that the
