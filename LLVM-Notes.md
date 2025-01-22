@@ -505,7 +505,7 @@ in three places (following the similar code for the `GHC` calling convention):
 
 In Version 11.0.0 of *LLVM*, a change was made that breaks the use of the `naked`
 attribute on functions
-(see https://github.com/llvm/llvm-project/commit/4dba59689d008df7be37733de4bb537b2911d3ad[commit 4dba59689d008df7be37733de4bb537b2911d3ad]).
+(see commit [4dba59689d008df7be37733de4bb537b2911d3ad](https://github.com/llvm/llvm-project/commit/4dba59689d008df7be37733de4bb537b2911d3ad)).
 To work around this problem, we remove (or comment out) the following code from
 the `SelectionDAGISel::LowerArguments` function in
 `$LLVM/lib/CodeGen/SelectionDAG/SelectionDAGBuilder.cpp` file.
