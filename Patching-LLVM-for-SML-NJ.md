@@ -20,27 +20,12 @@ the **LLVM** source tree.
 There is some documentation about how to specify calling conventions in
 ["Writing an LLVM Backend"](https://llvm.org/docs/WritingAnLLVMBackend.html)
 
-### Fixing `lib/CodeGen/SelectionDAG/SelectionDAGBuilder.cpp`
-
-In LLVM Version 11.0.0, a change was made to the `SelectionDAGISel::LowerArguments`
-method in the `SelectionDAGBuilder.cpp` file that breaks the handling of the `naked`
-attribute on functions.  This change needs to be reverted to make things work.
-We add an `#ifdef` to disable the bogus code:
-
-``` c++
-#fdef BROKEN_NAKED_ATTRIBUTE
-  // In Naked functions we aren't going to save any registers.
-  if (F.hasFnAttribute(Attribute::Naked))
-    return;
-#endif
-```
-
 ### `CallingConv.h`
 
 The file `$LLVM/include/llvm/IR/CallingConv.h` assigns integer codes for
-the various calling conventions.  In **LLVM** 14.0.x, the last number assigned
-is `20`, so we use `21` for **JWA**.  Add the following code to the file just
-before the first target-specific code (which will be `64`).
+the various calling conventions.  In **LLVM** 14.0.x (and later), the last
+number assigned is `20`, so we use `21` for **JWA**.  Add the following
+code to the file just before the first target-specific code (which will be `64`).
 
 ``` c++
     /// JWA - "Jump With Arguments" is a calling convention that requires the
@@ -95,6 +80,24 @@ LLVM assembly code.  Modify it by adding the case
 ```
 
 to the function `PrintCallingConv`.
+
+### `Target-Independent Changes`
+
+The **JWA** calling convention does not allocate/deallocate per-function
+stack frames.  Thus, we omit generation of function prologues and epilogues.
+Note that in previous implementations, we used the `naked` attribute to
+force this behavior, but that approach did not work for the AArch64 target.
+
+#### `CodeGen/PrologEpilogInserter.cpp`
+
+In the file `$LLVM/lib/CodeGen/PrologEpilogInserter.cpp` we add the
+following code at the beginning of the `PEI::insertPrologEpilogCode` method:
+
+``` c++
+  // In the JWA calling convention, functions have no prologue/epilogue.
+  if (MF.getFunction().getCallingConv() == CallingConv::JWA)
+    return;
+```
 
 ### `Target/X86`
 
@@ -264,24 +267,20 @@ def CC_AArch64_JWA : CallingConv<[
   //	alloc, limit, store, exn, var, link, clos, cont,
   //    misc0, ..., misc3, arg, misc4, .., misc17
   CCIfType<[i64],
-    CCAssignToRegWithShadow<[
-	X24, X25, X26, X27, X28,	// ALLOC, LIMIT, STORE, EXN, VAR
-	X3, X2, X1,			// LINK, CLOS, CONT
-	X4, X5, X6,			// MISC0-MISC2 (aka, CS0-CS2)
-	X0, X7, X8, X9, X10, X11, X12,	// ARG, MISC3-MISC8
-	X13, X14, X15, X16, X19, X20,	// MISC9-MISC14
-	X21, X22, X23			// MISC15-MISC17
-      ],
-      [W24, W25, W26, W27, W28,	W3, W2, W1, W4, W5, W6,	W0, W7, W8, W9, W10, W11, W12,
-	W13, W14, W15, W16, W19, W20, W21, W22, W23]>>,
+    CCAssignToReg<[
+        X24, X25, X26, X27, X28,	// ALLOC, LIMIT, STORE, EXN, VAR
+        X3, X2, X1,			// LINK, CLOS, CONT
+        X4, X5, X6,			// MISC0-MISC2 (aka, CS0-CS2)
+        X0, X7, X8, X9, X10, X11, X12,	// ARG, MISC3-MISC8
+        X13, X14, X15, X16, X19, X20,	// MISC9-MISC14
+        X21, X22, X23			// MISC15-MISC17
+      ]>>,
   // there are 32 float/vector registers, but we only make 16 of them available
   // for parameter passing
-  CCIfType<[f32], CCAssignToRegWithShadow<
-    [S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S12, S13, S14, S15],
-    [Q0, Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8, Q9, Q10, Q11, Q12, Q13, Q14, Q15]>>,
-  CCIfType<[f64], CCAssignToRegWithShadow<
-    [D0, D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12, D13, D14, D15],
-    [Q0, Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8, Q9, Q10, Q11, Q12, Q13, Q14, Q15]>>
+  CCIfType<[f32], CCAssignToReg<
+    [S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S12, S13, S14, S15]>>,
+  CCIfType<[f64], CCAssignToReg<
+    [D0, D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12, D13, D14, D15]>>
 ]>;
 
 // use the same convention for returns
@@ -293,6 +292,10 @@ def RetCC_AArch64_JWA : CallingConv<[
 
 Note that the `let Entry = 1` is necessary to make the function visible in the `llvm`
 namespace; otherwise it will be marked as a `static` function.
+
+We also may need to use the `CCAssignToRegWithShadow` command to deal
+with floating-point register aliasing (*e.g.*, `f32` vs. `f64`), but other
+calling conventions seem to get away with using `CCAssignToReg`.
 
 #### `AArch64CallingConvention.h`
 
@@ -388,53 +391,16 @@ static bool canGuaranteeTCO(CallingConv::ID CC, bool GuaranteeTailCalls) {
 }
 ```
 
-In LLVM 11 and earlier, there are a number of functions where the return calling-convention function is
-computed by testing the calling convention:
-`AArch64TargetLowering::LowerCallResult`,
-`AArch64TargetLowering::CanLowerReturn`, and
-`AArch64TargetLowering::LowerReturn`.  For these, the expression
-``` c++
-  CCAssignFn *RetCC = CCAssignFnForReturnCallConv == CallingConv::WebKit_JS
-                          ? RetCC_AArch64_WebKit_JS
-                          : RetCC_AArch64_AAPCS;
-```
-should be replaced by
-``` c++
-  CCAssignFn *RetCC = CCAssignFnForReturn (CallConv);
-```
-This change is not necessary for LLVM 12+.
-
 #### `AArch64FrameLowering.cpp`
 
-We add the following statement
+In the file `$LLVM/lib/Target/AArch64/AArch64FrameLowering.cpp`, add
+the following code to the `AArch64FrameLowering::determineCalleeSaves`
+method (following the similar code for the GHC convention):
 
 ``` c++
   // All calls are tail calls in JWA calling conv, and functions have no
   // prologue/epilogue.
   if (MF.getFunction().getCallingConv() == CallingConv::JWA)
-    return;
-```
-
-in three places (following the similar code for the `GHC` calling convention):
-
-  * in method `AArch64FrameLowering::emitPrologue`
-
-  * in method `AArch64FrameLowering::emitEpilogue`
-
-  * in method `AArch64FrameLowering::determineCalleeSaves`
-
-### `SelectionDAGBuilder.cpp`
-
-In Version 11.0.0 of *LLVM*, a change was made that breaks the use of the `naked`
-attribute on functions
-(see commit [4dba59689d008df7be37733de4bb537b2911d3ad](https://github.com/llvm/llvm-project/commit/4dba59689d008df7be37733de4bb537b2911d3ad)).
-To work around this problem, we remove (or comment out) the following code from
-the `SelectionDAGISel::LowerArguments` function in
-`$LLVM/lib/CodeGen/SelectionDAG/SelectionDAGBuilder.cpp` file.
-
-``` c++
-  // In Naked functions we aren't going to save any registers.
-  if (F.hasFnAttribute(Attribute::Naked))
     return;
 ```
 
@@ -464,90 +430,8 @@ cd $LLVM_BUILD
 ```
 
 Then we need to configure the build.  We use a bunch of options to try to reduce the
-time it takes to build LLVM.
-
-``` sh
-CMAKE_DEFS="\
-  -DCMAKE_BUILD_TYPE=$BUILD_TYPE \
-  -DCMAKE_INSTALL_PREFIX=../$LLVM_INSTALL \
-  -DLLVM_TARGETS_TO_BUILD=$TARGETS \
-  -DLLVM_ENABLE_LIBXML2=OFF \
-  -DLLVM_ENABLE_OCAMLDOC=OFF \
-  -DLLVM_INCLUDE_BENCHMARKS=OFF \
-  -DLLVM_INCLUDE_DOCS=OFF \
-  -DLLVM_INCLUDE_GO_TESTS=OFF \
-  -DLLVM_INCLUDE_TESTS=OFF \
-  -DLLVM_TOOL_DSYMUTIL_BUILD=OFF \
-  -DLLVM_TOOL_GOLD_BUILD=OFF \
-  -DLLVM_TOOL_LLVM_AR_BUILD=OFF \
-  -DLLVM_TOOL_LLVM_AS_BUILD=OFF \
-  -DLLVM_TOOL_LLVM_AS_FUZZER_BUILD=OFF \
-  -DLLVM_TOOL_LLVM_BCANALYZER_BUILD=OFF \
-  -DLLVM_TOOL_LLVM_CAT_BUILD=OFF \
-  -DLLVM_TOOL_LLVM_CFI_VERIFY_BUILD=OFF \
-  -DLLVM_TOOL_LLVM_COV_BUILD=OFF \
-  -DLLVM_TOOL_LLVM_CVTRES_BUILD=OFF \
-  -DLLVM_TOOL_LLVM_CXXDUMP_BUILD=OFF \
-  -DLLVM_TOOL_LLVM_CXXFILT_BUILD=OFF \
-  -DLLVM_TOOL_LLVM_CXXMAP_BUILD=OFF \
-  -DLLVM_TOOL_LLVM_C_TEST_BUILD=OFF \
-  -DLLVM_TOOL_LLVM_DIFF_BUILD=OFF \
-  -DLLVM_TOOL_LLVM_DIS_BUILD=OFF \
-  -DLLVM_TOOL_LLVM_DWP_BUILD=OFF \
-  -DLLVM_TOOL_LLVM_ELFABI_BUILD=OFF \
-  -DLLVM_TOOL_LLVM_EXEGESIS_BUILD=OFF \
-  -DLLVM_TOOL_LLVM_EXTRACT_BUILD=OFF \
-  -DLLVM_TOOL_LLVM_GO_BUILD=OFF \
-  -DLLVM_TOOL_LLVM_IFS_BUILD=OFF \
-  -DLLVM_TOOL_LLVM_ISEL_FUZZER_BUILD=OFF \
-  -DLLVM_TOOL_LLVM_ITANIUM_DEMANGLE_FUZZER_BUILD=OFF \
-  -DLLVM_TOOL_LLVM_JITLINK_BUILD=OFF \
-  -DLLVM_TOOL_LLVM_JITLISTENER_BUILD=OFF \
-  -DLLVM_TOOL_LLVM_LINK_BUILD=OFF \
-  -DLLVM_TOOL_LLVM_LIPO_BUILD=OFF \
-  -DLLVM_TOOL_LLVM_LTO2_BUILD=OFF \
-  -DLLVM_TOOL_LLVM_LTO_BUILD=OFF \
-  -DLLVM_TOOL_LLVM_MCA_BUILD=OFF \
-  -DLLVM_TOOL_LLVM_MC_ASSEMBLE_FUZZER_BUILD=OFF \
-  -DLLVM_TOOL_LLVM_MC_BUILD=OFF \
-  -DLLVM_TOOL_LLVM_MC_DISASSEMBLE_FUZZER_BUILD=OFF \
-  -DLLVM_TOOL_LLVM_MICROSOFT_DEMANGLE_FUZZER_BUILD=OFF \
-  -DLLVM_TOOL_LLVM_MODEXTRACT_BUILD=OFF \
-  -DLLVM_TOOL_LLVM_MT_BUILD=OFF \
-  -DLLVM_TOOL_LLVM_NM_BUILD=OFF \
-  -DLLVM_TOOL_LLVM_OBJCOPY_BUILD=OFF \
-  -DLLVM_TOOL_LLVM_OBJDUMP_BUILD=OFF \
-  -DLLVM_TOOL_LLVM_OPT_FUZZER_BUILD=OFF \
-  -DLLVM_TOOL_LLVM_OPT_REPORT_BUILD=OFF \
-  -DLLVM_TOOL_LLVM_PDBUTIL_BUILD=OFF \
-  -DLLVM_TOOL_LLVM_PROFDATA_BUILD=OFF \
-  -DLLVM_TOOL_LLVM_RC_BUILD=OFF \
-  -DLLVM_TOOL_LLVM_READOBJ_BUILD=OFF \
-  -DLLVM_TOOL_LLVM_REDUCE_BUILD=OFF \
-  -DLLVM_TOOL_LLVM_RTDYLD_BUILD=OFF \
-  -DLLVM_TOOL_LLVM_SHLIB_BUILD=OFF \
-  -DLLVM_TOOL_LLVM_SIZE_BUILD=OFF \
-  -DLLVM_TOOL_LLVM_SPECIAL_CASE_LIST_FUZZER_BUILD=OFF \
-  -DLLVM_TOOL_LLVM_SPLIT_BUILD=OFF \
-  -DLLVM_TOOL_LLVM_STRESS_BUILD=OFF \
-  -DLLVM_TOOL_LLVM_STRINGS_BUILD=OFF \
-  -DLLVM_TOOL_LLVM_SYMBOLIZER_BUILD=OFF \
-  -DLLVM_TOOL_LLVM_UNDNAME_BUILD=OFF \
-  -DLLVM_TOOL_LLVM_XRAY_BUILD=OFF \
-  -DLLVM_TOOL_LLVM_YAML_NUMERIC_PARSER_FUZZER_BUILD=OFF \
-  -DLLVM_TOOL_LTO_BUILD=OFF \
-  -DLLVM_TOOL_OBJ2YAML_BUILD=OFF \
-  -DLLVM_TOOL_OPT_BUILD=OFF \
-  -DLLVM_TOOL_OPT_VIEWER_BUILD=OFF \
-  -DLLVM_TOOL_REMARKS_SHLIB_BUILD=OFF \
-  -DLLVM_TOOL_SANCOV_BUILD=OFF \
-  -DLLVM_TOOL_SANSTATS_BUILD=OFF \
-  -DLLVM_TOOL_VERIFY_USELISTORDER_BUILD=OFF \
-  -DLLVM_TOOL_VFABI_DEMANGLE_FUZZER_BUILD=OFF \
-  -DLLVM_TOOL_XCODE_TOOLCHAIN_BUILD=OFF \
-  -DLLVM_TOOL_YAML2OBJ_BUILD=OFF \
-"
-```
+time it takes to build LLVM.  We specify most of these in the `CMakePresets.json`
+file found in the root of the LLVM sub-module.
 
 On **Linux** systems, you should add the option `-DLLVM_USE_LINKER=gold` to
 the `CMAKE_DEFS` definition.
