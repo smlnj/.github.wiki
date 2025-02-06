@@ -345,7 +345,7 @@ following the similar code for the `GHC` convention.
 **NOTE**: it might be better to merge the `GHC` and `JWA` cases into a single
 conditional.
 
-In `AArch64RegisterInfo::getCallPreservedMask` method, change the `GHC` test to
+In the `AArch64RegisterInfo::getCallPreservedMask` method, change the `GHC` test to
 the following statement:
 ``` c++
   if ((CC == CallingConv::GHC) || (CC == CallingConv::JWA))
@@ -358,6 +358,14 @@ method:
 
 ``` c++
   assert(CC != CallingConv::JWA && "should not be JWA calling convention.");
+```
+
+In the `AArch64RegisterInfo::isArgumentRegister` method, add a case to the switch
+(following the GHC case):
+
+``` c++
+  case CallingConv::JWA:
+    return HasReg(CC_AArch64_JWA_ArgRegs, Reg);
 ```
 
 #### `AArch64ISelLowering.cpp`
