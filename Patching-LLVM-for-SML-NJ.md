@@ -46,8 +46,8 @@ pretty printer for LLVM assembly code.
 
 #### `AsmParser/LLTToken.h`
 
-Add `kw_jwacc` as a token in `$LLVM/lib/AsmParser/LLTToken.h` (I added it following
-`kw_tailcc`.
+Add `kw_jwacc` as a token in `$LLVM/include/llvm/AsmParser/LLTToken.h`
+(I added it following `kw_swifttailcc`).
 
 #### `AsmParser/LLLexer.cpp`
 
@@ -67,8 +67,13 @@ Add the following case
   case lltok::kw_jwacc:          CC = CallingConv::JWA; break;
 ```
 
-to the function `LLParser::ParseOptionalCallingConv`
+to the function `LLParser::parseOptionalCallingConv`
 in the file `$LLVM/lib/AsmParser/LLLexer.cpp`.
+I also add a comment line to the header comment for
+`parseOptionalCallingConv`
+``` c++
+///   ::= 'jwacc'
+```
 
 #### `IR/AsmWriter.cpp`
 
@@ -87,6 +92,8 @@ The **JWA** calling convention does not allocate/deallocate per-function
 stack frames.  Thus, we omit generation of function prologues and epilogues.
 Note that in previous implementations, we used the `naked` attribute to
 force this behavior, but that approach did not work for the AArch64 target.
+We now modify the prologue-epilog-insertion pass to be aware of the **JWA**
+calling convention.
 
 #### `CodeGen/PrologEpilogInserter.cpp`
 
@@ -196,14 +203,13 @@ In the file `$LLVM/lib/Target/X86/X86FastISel.cpp`, the function
 `computeBytesPoppedByCalleeForSRet` needs to be modified to
 recognize the **JWA** convention.
 
-To the code
+We a test for **JWA** (`CC == CallingConv::JWA`).
 ``` c++
   if (CC == CallingConv::Fast || CC == CallingConv::GHC ||
       CC == CallingConv::HiPE || CC == CallingConv::Tail ||
-      CC == CallingConv::SwiftTail)
+      CC == CallingConv::SwiftTail || CC == CallingConv::JWA)
     return 0;
 ```
-add a test for **JWA** (`CC == CallingConv::JWA`).
 
 #### `X86ISelLowering.cpp`
 
@@ -213,8 +219,8 @@ a check for **JWA** to the function `canGuaranteeTCO`.
 ``` c++
   return (CC == CallingConv::Fast || CC == CallingConv::GHC ||
           CC == CallingConv::X86_RegCall || CC == CallingConv::HiPE ||
-          CC == CallingConv::HHVM || CC == CallingConv::Tail ||
-          CC == CallingConv::SwiftTail || CC == CallingConv::JWA);
+          CC == CallingConv::Tail || CC == CallingConv::SwiftTail ||
+          CC == CallingConv::JWA);
 ```
 
 #### `X86RegisterInfo.cpp`
@@ -254,9 +260,9 @@ At the end of the file, add the following code:
 //===----------------------------------------------------------------------===//
 
 // The "Jump With Arguments" calling convention is designed to support the
-// "continuation-passing, closure-passing" model used by SML/NJ and the Manticore
-// compiler.  The convention is described in the paper "Compiling with Continuations
-// and LLVM" (https://arxiv.org/abs/1805.08842v1).
+// "continuation-passing, closure-passing" model used by SML/NJ and the
+// Manticore compiler.  The convention is described in the paper "Compiling
+// with Continuations and LLVM" (https://arxiv.org/abs/1805.08842v1).
 //
 let Entry = 1 in
 def CC_AArch64_JWA : CallingConv<[
@@ -275,12 +281,13 @@ def CC_AArch64_JWA : CallingConv<[
         X13, X14, X15, X16, X19, X20,	// MISC9-MISC14
         X21, X22, X23			// MISC15-MISC17
       ]>>,
-  // there are 32 float/vector registers, but we only make 16 of them available
-  // for parameter passing
+  // there are 32 float/vector registers, but we only make 16 of them
+  // available for parameter passing; we skip registers 8-15, since they
+  // are the standard callee-save floating-point registers
   CCIfType<[f32], CCAssignToReg<
-    [S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S12, S13, S14, S15]>>,
+    [S0, S1, S2, S3, S4, S5, S6, S7, S16, S17, S18, S19, S20, S21, S22, S23]>>,
   CCIfType<[f64], CCAssignToReg<
-    [D0, D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12, D13, D14, D15]>>
+    [D0, D1, D2, D3, D4, D5, D6, D7, D16, D17, D18, D19, D20, D21, D22, D23]>>
 ]>;
 
 // use the same convention for returns
@@ -295,7 +302,7 @@ namespace; otherwise it will be marked as a `static` function.
 
 We also may need to use the `CCAssignToRegWithShadow` command to deal
 with floating-point register aliasing (*e.g.*, `f32` vs. `f64`), but other
-calling conventions seem to get away with using `CCAssignToReg`.
+calling conventions seem to get away with just using `CCAssignToReg`.
 
 #### `AArch64CallingConvention.h`
 
@@ -322,81 +329,15 @@ before the final return:
 
 In the function `AArch64FastISel::selectRet`, replace the statement
 ``` c++
-    CCAssignFn *RetCC = CC == CallingConv::WebKit_JS ? RetCC_AArch64_WebKit_JS
-                                                     : RetCC_AArch64_AAPCS;
+    CCInfo.AnalyzeReturn(Outs, RetCC_AArch64_AAPCS);
 ```
 with
 ``` c++
-    CCAssignFn *RetCC = CC == CallingConv::WebKit_JS ? RetCC_AArch64_WebKit_JS
-                      : CC == CallingConv::JWA       ? RetCC_AArch64_JWA
-                      : RetCC_AArch64_AAPCS;
-```
-
-#### `AArch64RegisterInfo.cpp`
-
-In the method `AArch64RegisterInfo::getCalleeSavedRegs`, add the following test
-following the similar code for the `GHC` convention.
-``` c++
-  if (MF->getFunction().getCallingConv() == CallingConv::JWA)
-    // no callee-saves for JWA
-    return CSR_AArch64_NoRegs_SaveList;
-```
-
-**NOTE**: it might be better to merge the `GHC` and `JWA` cases into a single
-conditional.
-
-In the `AArch64RegisterInfo::getCallPreservedMask` method, change the `GHC` test to
-the following statement:
-``` c++
-  if ((CC == CallingConv::GHC) || (CC == CallingConv::JWA))
-    // This is academic because all GHC/JWA calls are (supposed to be) tail calls
-    return SCS ? CSR_AArch64_NoRegs_SCS_RegMask : CSR_AArch64_NoRegs_RegMask;
-```
-
-Add the following assertion to the `AArch64RegisterInfo::getThisReturnPreservedMask`
-method:
-
-``` c++
-  assert(CC != CallingConv::JWA && "should not be JWA calling convention.");
-```
-
-In the `AArch64RegisterInfo::isArgumentRegister` method, add a case to the switch
-(following the GHC case):
-
-``` c++
-  case CallingConv::JWA:
-    return HasReg(CC_AArch64_JWA_ArgRegs, Reg);
-```
-
-#### `AArch64ISelLowering.cpp`
-
-There are several changes to the `$LLVM/lib/Target/AArch64/AArch64ISelLowering.cpp`
-file.  In the method `AArch64TargetLowering::CCAssignFnForCall`, add the case
-``` c++
-  case CallingConv::JWA:
-    return CC_AArch64_JWA;
-```
-
-Replace the body of `AArch64TargetLowering::CCAssignFnForReturn` with the following
-`switch` statement:
-``` c++
-  switch (CC) {
-  case CallingConv::WebKit_JS:
-    return RetCC_AArch64_WebKit_JS;
-  case CallingConv::JWA:
-    return RetCC_AArch64_JWA;
-  default:
-    return RetCC_AArch64_AAPCS;
-  }
-```
-
-Lastly, change the function `canGuaranteeTCO` to the following:
-``` c++
-static bool canGuaranteeTCO(CallingConv::ID CC, bool GuaranteeTailCalls) {
-  return (CC == CallingConv::Fast && GuaranteeTailCalls) ||
-         CC == CallingConv::Tail || CC == CallingConv::SwiftTail ||
-         CC == CallingConv::JWA;
-}
+    if (CC == CallingConv::JWA) {
+        CCInfo.AnalyzeReturn(Outs, RetCC_AArch64_JWA);
+    } else {
+        CCInfo.AnalyzeReturn(Outs, RetCC_AArch64_AAPCS);
+    }
 ```
 
 #### `AArch64FrameLowering.cpp`
@@ -412,15 +353,83 @@ method (following the similar code for the GHC convention):
     return;
 ```
 
+**NOTE**: it might be better to merge the `GHC` and `JWA` cases into a single
+conditional.
+
+#### `AArch64ISelLowering.cpp`
+
+There are several changes to the `$LLVM/lib/Target/AArch64/AArch64ISelLowering.cpp`
+file.  In the method `AArch64TargetLowering::CCAssignFnForCall`, add the case
+``` c++
+  case CallingConv::JWA:
+    return CC_AArch64_JWA;
+```
+
+In the method `AArch64TargetLowering::CCAssignFnForReturn`, add the case
+``` c++
+  case CallingConv::JWA:
+    return RetCC_AArch64_JWA;
+```
+
+Lastly, change the function `canGuaranteeTCO` to the following:
+``` c++
+static bool canGuaranteeTCO(CallingConv::ID CC, bool GuaranteeTailCalls) {
+  return (CC == CallingConv::Fast && GuaranteeTailCalls) ||
+         CC == CallingConv::Tail || CC == CallingConv::SwiftTail ||
+         CC == CallingConv::JWA;
+}
+```
+
+#### `AArch64RegisterInfo.cpp`
+
+In the method `AArch64RegisterInfo::getCalleeSavedRegs`, add the following test
+following the similar code for the `GHC` convention.
+``` c++
+  if (MF->getFunction().getCallingConv() == CallingConv::JWA)
+    // no callee-saves for JWA
+    return CSR_AArch64_NoRegs_SaveList;
+```
+
+**NOTE**: it might be better to merge the `GHC` and `JWA` cases into a single
+conditional.
+
+In `AArch64RegisterInfo::getCallPreservedMask` method, change the `GHC` test to
+the following statement:
+``` c++
+  if ((CC == CallingConv::GHC) || (CC == CallingConv::JWA))
+    // This is academic because all GHC/JWA calls are (supposed to be) tail calls
+    return SCS ? CSR_AArch64_NoRegs_SCS_RegMask : CSR_AArch64_NoRegs_RegMask;
+```
+
+Add the following assertion to the `AArch64RegisterInfo::getThisReturnPreservedMask`
+method:
+
+``` c++
+  assert(CC != CallingConv::JWA && "should not be JWA calling convention.");
+```
+
+Add the following case to the method `AArch64RegisterInfo::isArgumentRegister`:
+
+``` c++
+  case CallingConv::JWA:
+    return HasReg(CC_AArch64_JWA_ArgRegs, Reg);
+```
+
 ## Building LLVM
 
-Once the above edits have been made to the **LLVM** sources, you can use the
-the `build-llvm.sh` script to build LLVM.  This script packages up the various
-steps needed to build and install LLVM, but we outline the build process here.
+The **LLVM** source tree with **JWA** support is a separate GitHub repository
+(*e.g., <https://github.com/smlnj/smlnj-llvm-18.1>) that is included in the
+**SML/NJ** source tree as a sub-module.  The build script
+for the **SML/NJ** tree normally takes care of configuring and compiling the
+**LLVM** libraries.  There is also a build script (`build-llvm.sh`) in the
+the **LLVM** repository that can be used to compile it for testing purposes.
+
+The build scripts package up the various steps needed to build and install
+**LLVM**, but we outline the build process here.
 
 There are three directories involved:
 
-  * The LLVM source directory (`$LLVM_SRC`); currently this directory is `llvm-14.0.3.src`
+  * The LLVM source directory (`$LLVM_SRC`)
 
   * A fresh build directory, (`$LLVM_BUILD`)
 
