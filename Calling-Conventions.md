@@ -16,16 +16,16 @@ special registers used in the calling conventions:
 4. `STD_CONT`
 
 In addition, there are a target-specific number of miscellaneous registers
-(*i.e.*, `MISC1`, ..., `MISCn`) and a set of available floating-point
+(*i.e.*, `MISC0`, ..., `MISCn`) and a set of available floating-point
 registers.  We define the *general-purpose argument registers* to be
-the list `STD_ARG`, `MISC1`, , ..., `MISCn`.
+the list `STD_ARG`, `MISC0`, , ..., `MISCn`.
 
 The compiler defines a number of registers used to hold *callee-save*
 values.  We use *NCS* to designate the number of general-purpose callee-save
 registers and *NFCS* to designate the number of floating-point callee-save
 registers.  Currently the compiler uses *NCS* = 3 and *NFCS* = 0.
 The callee-save registers are assigned to the first few `MISC` registers,
-so typically `MISC1`, `MISC2`, and `MISC3` are callee saves.
+so typically `MISC0`, `MISC1`, and `MISC2` are callee saves.
 
 ## Standard function call
 
