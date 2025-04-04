@@ -23,6 +23,10 @@ projects.
   -- proposal for changing the way that the compiler supports array
   and vector types.
 
+* [[New Binfile Format]]
+  -- proposal for making binfiles into a more generic container format
+  for persistent information, such as static environments, code, etc.
+
 ## Internals
 
 These documents are descriptions of various aspects of

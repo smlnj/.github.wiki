@@ -1,0 +1,170 @@
+:Author: John Reppy
+:Date: 2025-04-02
+:stem: asciimath
+:source-highlighter: pygments
+
+== Overview
+
+The **SML/NJ** compiler uses binfiles (and stable archives) to track environment
+information between compilation units and to hold generated code.  The file format
+is not very flexible and changing it to support other uses introduces incompatibilities
+between versions.  This document describes a new format for binfiles that treats them
+as a generic container that can hold various different kinds of information.
+This new format is more flexible and should allow future uses of binfiles beyond
+separate compilation and bootstrapping executables.
+
+Some possible future applications of binfiles include pickled representations of
+functors to support functor instantiation at compile time; a representation of
+code to support cross-module inlining; and results of flow analysis to support
+modular analysis.
+
+== Binfile Format Description
+
+The *binfile* format is a machine-independent container format.  The
+integer fields (lengths _etc._) are unsigned 32-bit integers in little-endian
+format.{empty}footnote:[
+  The old binfile format uses big-endian representations, but since all of the
+  systems supported by the new format are little-endian, we have changed that
+  convention.
+]  It consists of a header followed by the payload, which consists
+of a series of contiguous blocks called _sections_.  The structure of a
+*binfile* header is as follows:
+
+[cols=">6m,>1m,<30a",options="header"]
+|====
+| Start |  Size | Description
+|     0 |     8 | file kind (should be `"BinFile "`)
+|     8 |     4 | version (`0xYYYYMMDD`)
+|    12 |    12 | architecture as space-padded string (_e.g._, `"AMD64       "`).
+|    24 |    12 | SML/NJ version as space-padded string (_e.g._, `"2025.2-rc1      "`).
+|    36 |     4 | number of sections (`ns`)
+|    40 | 16*ns | array of section descriptors
+|====
+
+The current file-format version is `0x20250401`.
+
+A section descriptor is a 16-byte record with the following layout:
+
+[cols=">6m,>1m,<30a",options="header"]
+|====
+| Start | Size | Description
+|     0 |    4 | section tag (4-character space-padded string)
+|     4 |    4 | flags (currently unused)
+|     8 |    4 | offset of section from beginning of the binfile
+|    12 |    4 | size of the section in bytes
+|====
+
+=== Sections
+
+Here we describe the different kinds of sections.  These cover the components
+of the https://github.com/smlnj/.github/wiki/Binfile-Format-and-Linking[old
+binfile format].  In addition, we have added a section for **CFG** pickles that
+we plan to use in the batch compiler and bootstrapper.  The following table
+lists the current sections.
+
+[cols="^6m,<32a",options="header"]
+|====
+| Tag      | Description
+| `"IMPT"` | The import trees
+| `"EXPT"` | The export PID
+| `"PIDS"` | CM information -- a list of PIDs
+| `"GUID"` | A `GUID`
+| `"LITS"` | Literals vector bytecode
+| `"CODE"` | Native machine code
+| `"CFGP"` | The **CFG** IR pickle
+| `"ENVP"` | The static-environment pickle
+|====
+
+==== Import Trees
+
+The import tree area begins with 32-bit integer count of the number
+of imports (`importCnt`) followed by a list of `(pid * tree)` pairs,
+where the total number of leaves in all the trees is `importCnt`.
+For each `(pid * tree)` pair, the pid specifies a module, which is
+represented at runtime as a nested record structure, and the tree
+specifies sub-components of the module.
+
+The pids are stored directly as 16-byte strings.  Trees are
+constructed according to the following datatype:
+
+[source,sml]
+------------
+datatype tree = NODE of (int * tree) list
+------------
+
+where leaves have the form `NODE []` and the integers specify
+indices into the record structure that represents the module.
+
+Leaves in this tree have the form `NODE []`.  Trees are serialized
+in a left-to-right preorder; `NODE l` is represented by the integer
+`n` (where `n` is the length of `l`) followed by `n` serialized
+subtrees with type `int * node`.   Each subcomponent
+consists of the integer selector followed by the corresponding
+serialized tree.
+
+Integer values in the import tree area (lengths and selectors) are
+unsigned and are written in "packed" integer format. In particular,
+this means that values in the range `0..127` are represented by
+only one byte.  Conceptually, the following pickling routine is used:
+
+[source,c]
+----------
+void recur_write_ul (uint32_t l, FILE *file)
+{
+    if (l != 0) {
+	recur_write_ul (l >> 7, file);
+	putc ((l & 0x7f) | 0x80, file);
+    }
+}
+
+void write_ul (uint32_t, FILE *file)
+{
+    recur_write_ul (l >> 7, file);
+    putc (l & 0x7f, file);
+}
+----------
+
+==== Export PID
+
+The export PID section contains either zero or one export PIDs; thus is length
+will be either `0` or `16` bytes.
+
+==== CM Information
+
+==== GUID
+
+==== Literals
+
+==== Code
+
+A section containing native machine code.
+A code section begins with a 32-bit integer offset of the entry point (in practice,
+this field is always `0`) followed by the machine code.
+
+==== CFG Pickle
+
+A section containing an ASDL pickle of the CFG IR.  We use this section to support
+cross-compilation; the CFG pickle is passed to the LLVM code generator during
+bootstrapping.
+
+==== Static Environment
+
+A section containing a pickle of the static environment for the binfile.
+
+== Stable Archives
+
+A __stable archive__ is a single-file representation of a library.
+It consists of a collection of binfiles with their associated
+dependency information stored as a single file (see `cm/stable/stabilize.sml`).
+The format of a stable archive is
+
+[cols=">6m,>1m,<30a",options="header"]
+|====
+|   Start | Size | Description
+|     0   |    8 | file kind (`"StabArch"`)
+|     8   |   16 | library stamp
+|    24   |    4 | size of the pickled dependency graph in bytes (`dg`)
+|    28   |   dg | the pickled dependency graph
+|====
+
+**INCOMPLETE**
