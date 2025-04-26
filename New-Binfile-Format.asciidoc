@@ -11,7 +11,9 @@ is not very flexible and changing it to support other uses introduces incompatib
 between versions.  This document describes a new format for binfiles that treats them
 as a generic container that can hold various different kinds of information.
 This new format is more flexible and should allow future uses of binfiles beyond
-separate compilation and bootstrapping executables.
+separate compilation and bootstrapping executables.  Furthermore, we this design
+unifies the format of stable archives and binfiles, which should help simplify the
+code for reading and writing them.
 
 Some possible future applications of binfiles include pickled representations of
 functors to support functor instantiation at compile time; a representation of
@@ -20,25 +22,27 @@ modular analysis.
 
 == Binfile Format Description
 
-The *binfile* format is a machine-independent container format.  The
-integer fields (lengths _etc._) are unsigned 32-bit integers in little-endian
+A *binfile* is either a machine-independent container format that is organized into
+a sequence of *sections*.  There are two forms of binfiles: a regular binfile
+is a container of information about a given **SML** compilation unit, while a
+*stable archive* is a collection of regular binfiles.  Integer fields (lengths
+_etc._) are encoded as unsigned 32-bit integers in little-endian
 format.{empty}footnote:[
   The old binfile format uses big-endian representations, but since all of the
   systems supported by the new format are little-endian, we have changed that
   convention.
-]  It consists of a header followed by the payload, which consists
-of a series of contiguous blocks called _sections_.  The structure of a
-*binfile* header is as follows:
+] and other fields are represented as sequences of bytes.
+
+A binfile begins with a 32-byte header followed by a table of section descriptors.
+The structure of the header is as follows:
 
 [cols=">6m,>1m,<30a",options="header"]
 |====
 | Start |  Size | Description
-|     0 |     8 | file kind (should be `"BinFile "`)
+|     0 |     8 | file kind (should be `"BinFile "` or `"StabArch"`)
 |     8 |     4 | version (`0xYYYYMMDD`)
-|    12 |    12 | architecture as space-padded string (_e.g._, `"AMD64       "`).
-|    24 |    12 | SML/NJ version as space-padded string (_e.g._, `"2025.2-rc1      "`).
-|    36 |     4 | number of sections (`ns`)
-|    40 | 16*ns | array of section descriptors
+|    12 |    16 | SML/NJ version as space-padded string (_e.g._, `"2025.2-rc1␣␣␣␣␣␣"`).
+|    28 |     4 | number of sections (`ns`)
 |====
 
 The current file-format version is `0x20250401`.
@@ -49,12 +53,13 @@ A section descriptor is a 16-byte record with the following layout:
 |====
 | Start | Size | Description
 |     0 |    4 | section tag (4-character space-padded string)
-|     4 |    4 | flags (currently unused)
-|     8 |    4 | offset of section from beginning of the binfile
+|     4 |    4 | flags (reserved for future use)
+|     8 |    4 | offset of the section from beginning of the binfile
 |    12 |    4 | size of the section in bytes
 |====
 
-=== Sections
+
+== Binfile Sections
 
 Here we describe the different kinds of sections.  These cover the components
 of the https://github.com/smlnj/.github/wiki/Binfile-Format-and-Linking[old
@@ -65,6 +70,8 @@ lists the current sections.
 [cols="^6m,<32a",options="header"]
 |====
 | Tag      | Description
+| `"BINF"` | A regular binfile (stable archive only)
+| `"INFO"` | Information about the operating system and architecture
 | `"IMPT"` | The import trees
 | `"EXPT"` | The export PID
 | `"PIDS"` | CM information -- a list of PIDs
@@ -73,9 +80,32 @@ lists the current sections.
 | `"CODE"` | Native machine code
 | `"CFGP"` | The **CFG** IR pickle
 | `"ENVP"` | The static-environment pickle
+| `"STMP"` | The library stamp (stable archive only)
+| `"PDGR"` | The pickled dependency graph (stable archive only)
+| `"PAD␣"` | Padding for alignment purposes
 |====
 
-==== Import Trees
+=== Regular Binfile Sections
+
+Binfile sections (tag `"BINF"`) only appear in stable archives.  A binfile
+section has the same layout as a standalone file, with a 32-byte header,
+section table and sequence of sections.
+
+=== Information Sections
+
+The information section (tag `"INFO"`) is a 16-byte section that specifies
+the architecture and operating system for the binfile.  As an optimization,
+a stable archive can contain an information section that covers all of the
+contained binfiles.  The layout of the information section is simple:
+
+[cols=">6m,>1m,<30a",options="header"]
+|====
+| Start | Size | Description
+|     0 |    8 | architecture as space-padded string (_e.g._, `"amd64␣␣␣"`).
+|     8 |    8 | operating system as space-padded string (_e.g._, `"darwin␣␣"`).
+|====
+
+=== Import Tree Sections
 
 The import tree area begins with 32-bit integer count of the number
 of imports (`importCnt`) followed by a list of `(pid * tree)` pairs,
@@ -124,47 +154,44 @@ void write_ul (uint32_t, FILE *file)
 }
 ----------
 
-==== Export PID
+=== Export PID Section
 
 The export PID section contains either zero or one export PIDs; thus is length
 will be either `0` or `16` bytes.
 
-==== CM Information
+=== CM Information Section
 
-==== GUID
+=== GUID Section
 
-==== Literals
+=== Literal Section
 
-==== Code
+=== Code Section
 
 A section containing native machine code.
 A code section begins with a 32-bit integer offset of the entry point (in practice,
 this field is always `0`) followed by the machine code.
 
-==== CFG Pickle
+=== CFG Pickle Section
 
 A section containing an ASDL pickle of the CFG IR.  We use this section to support
 cross-compilation; the CFG pickle is passed to the LLVM code generator during
 bootstrapping.
 
-==== Static Environment
+=== Static Environment Section
 
 A section containing a pickle of the static environment for the binfile.
 
-== Stable Archives
+=== Library Stamp Section
 
-A __stable archive__ is a single-file representation of a library.
-It consists of a collection of binfiles with their associated
-dependency information stored as a single file (see `cm/stable/stabilize.sml`).
-The format of a stable archive is
+The library stamp is a 16-byte unique identifier for the library defined
+by a stable archive.
 
-[cols=">6m,>1m,<30a",options="header"]
-|====
-|   Start | Size | Description
-|     0   |    8 | file kind (`"StabArch"`)
-|     8   |   16 | library stamp
-|    24   |    4 | size of the pickled dependency graph in bytes (`dg`)
-|    28   |   dg | the pickled dependency graph
-|====
+=== Dependency Graph Section
 
-**INCOMPLETE**
+The pickled dependency graph section (tag `"PDGR"`) only appears in stable archives.
+See `cm/stable/stabilize.sml` for information about the dependency graph.
+
+=== Padding Section
+
+A padding section covers an unused portion of the binfile.  It can be used to force
+alignment of the following section and should be zero-filled.
