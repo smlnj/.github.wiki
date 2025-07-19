@@ -242,9 +242,9 @@ or raise exceptions.
 
         * `SUB` -- 2's complement subtraction
 
-        * `SMUL` -- 2's complement signed multiplication (note that signed
-          and unsigned multiplication are the same operation, but are made
-          distinct because **MLRISC** makes the distinction).
+        * `MUL` -- 2's complement multiplication
+
+        * ~~`SMUL` -- 2's complement signed multiplication~~ **[removed in 2025.2]**
 
         * `SDIV` -- 2's complement signed division; we assume that zero divisors
           have been ruled out by explicit tests.  This operation rounds toward zero.
@@ -252,9 +252,7 @@ or raise exceptions.
         * `SREM` -- 2's complement signed remainder; we assume that zero divisors
           have been ruled out by explicit tests.
 
-        * `UMUL` -- 2's complement unsigned multiplication (note that signed
-          and unsigned multiplication are the same operation, but are made
-          distinct because **MLRISC** makes the distinction).
+        * ~~`UMUL` -- 2's complement unsigned multiplication~~ **[removed in 2025.2]**
 
         * `UDIV` -- 2's complement unsigned division; we assume that zero divisors
           have been ruled out by explicit tests.
@@ -262,20 +260,33 @@ or raise exceptions.
         * `UREM` -- 2's complement unsigned remainder; we assume that zero divisors
           have been ruled out by explicit tests.
 
-        * `LSHIFT` -- left shift operation; the shift amount is guaranteed to be
+        * `SHL` -- left shift operation; the shift amount is guaranteed to be
           less than the word size.
+          [name changed from `LSHIFT` in **2025.2**]
 
-        * `RSHIFT` -- arithmetic-right shift operation (*i.e.*, with sign-extension);
+        * `ASHR` -- arithmetic-right shift operation (*i.e.*, with sign-extension);
           the shift amount is guaranteed to be less than the word size.
+          [name changed from `RSHIFT` in **2025.2**]
 
-        * `RSHIFTL` -- logical-right shift operation (*i.e.*, with zero-extension);
+        * `LSHR` -- logical-right shift operation (*i.e.*, with zero-extension);
           the shift amount is guaranteed to be less than the word size.
+          [name changed from `RSHIFTL` in **2025.2**]
 
         * `ORB` -- bit-wise logical or
 
         * `XORB` -- bit-wise logical-exclusive or
 
         * `ANDB` -- bit-wise logical and
+
+        * `CNTPOP` -- count the number of set bits in a word [added in **2025-2**]
+
+        * `CNTLZ` -- count the number of leading zeros in a word [added in **2025-2**]
+
+        * `CNTTZ` -- count the number of trailing zeros in a word [added in **2025-2**]
+
+        * `ROTL` -- rotate left [added in **2025-2**]
+
+        * `ROTR` -- rotate right [added in **2025-2**]
 
         * `FADD` -- floating-point addition
 
@@ -285,20 +296,18 @@ or raise exceptions.
 
         * `FDIV` -- floating-point division
 
+        * `FREM` -- floating-point remainder [added in **2025-2**]
+
+        * `FMADD` -- floating-point fused multiply-add [added in **2025-2**]
+
         * `FNEG` -- floating-point negation
 
         * `FABS` -- floating-point absolute value
 
+        * `FCOPYSIGN` -- floating-point copysign operation: returns its first
+          argument with the sign set to the sign of its second argument.
+
         * `FSQRT` -- floating-point square root
-
-        * `FCOPYSIGN` -- floating-point copysign operation: returns its first argument with
-          the sign set to the sign of its second argument.
-
-        * `FLOAT_TO_BITS` -- bitcast a floating-point value to the equivalently sized
-          word value.
-
-        * `BITS_TO_FLOAT` -- bitcast a word value to the equivalently sized
-          float-point value.
 
     * `EXTEND{signed, from, to}` -- extend a smaller integer representation
       (`from` bits) to a larger size (`to` bits); if `signed` is `true`, then
@@ -309,6 +318,12 @@ or raise exceptions.
 
     * `INT_TO_REAL{from, to}` -- convert an integer value of size `from` bits to a
       floating-point value of size `to` bits.
+
+    * `FLOAT_TO_BITS{sz}` -- bitcast a floating-point value to the equivalently
+      sized word value.
+
+    * `BITS_TO_FLOAT{sz}` -- bitcast a word value to the equivalently sized
+      float-point value.
 
     * `PURE_SUBSCRIPT` -- polymorphic-vector subscript; this operation works directly
       on the array's data object and does not do bounds checking.
@@ -326,4 +341,21 @@ or raise exceptions.
   `arg` (0-based).  The selected value should a valid SML value; *i.e.*,
   either a pointer or a tagged integer.
 
-* `OFFSET{idx, arg}` unused.
+* ~~`OFFSET{idx, arg}` unused.~~ [removed in **2025.2**]
+
+## Change Log
+
+### 2025.2
+
+There were a number of changes to the **CFG** IR in the **2025.2**
+release of **SML/NJ**.
+
+* The `OFFSET` expression form was removed, since it is never generated.
+
+* The `SMUL` and `UMUL` pure operations were replaced by `MUL`.
+
+* The shift operators `LSHIFT`, `RSHIFT`, and `RSHIFTL` were renamed to
+  `SHL`, `ASHR`, and `LSHR` (respectively).
+
+* The following pure operators were added: `CNTPOP`, `CNTLZ`,
+  `CNTTZ`, `ROTL`, `ROTR`, `FREM`, and `FMADD`.
