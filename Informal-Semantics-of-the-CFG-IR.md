@@ -1,8 +1,8 @@
 The **CFG** IR was introduced to provide a bridge between the first-order
 **CPS** IR and the **LLVM** code generator.  This document gives an informal
 description of the semantics of the **CFG** IR in terms of the abstract
-machine model for **SML/NJ**.
-
+machine model for **SML/NJ**.  It describes the version of the IR present
+in [Version 2025.2](https://smlnj.org/dist/working/2025.2/index.html).
 
 ## The CMachine
 
