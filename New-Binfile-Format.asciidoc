@@ -16,13 +16,13 @@ unifies the format of stable archives and binfiles, which should help simplify t
 code for reading and writing them.
 
 Some possible future applications of binfiles include pickled representations of
-functors to support functor instantiation at compile time; a representation of
-code to support cross-module inlining; and results of flow analysis to support
+functors to support functor instantiation at compile time, a representation of
+code to support cross-module inlining, and results of flow analysis to support
 modular analysis.
 
 == Binfile Format Description
 
-A *binfile* is either a machine-independent container format that is organized into
+A *binfile* is a machine-independent container format that is organized into
 a sequence of *sections*.  There are two forms of binfiles: a regular binfile
 is a container of information about a given **SML** compilation unit, while a
 *stable archive* is a collection of regular binfiles.  Integer fields (lengths
@@ -31,7 +31,10 @@ format.{empty}footnote:[
   The old binfile format uses big-endian representations, but since all of the
   systems supported by the new format are little-endian, we have changed that
   convention.
-] and other fields are represented as sequences of bytes.
+] and other fields are represented as sequences of bytes.  The size of the
+components of a binfile (_i.e._, headers and data blocks) are always multiples
+of 8 bytes and, thus, always begin on an 8-byte-aligned offset from the beginning
+of the file.
 
 A binfile begins with a 32-byte header followed by a table of section descriptors.
 The structure of the header is as follows:
@@ -39,25 +42,32 @@ The structure of the header is as follows:
 [cols=">6m,>1m,<30a",options="header"]
 |====
 | Start |  Size | Description
-|     0 |     8 | file kind (should be `"BinFile "` or `"StabArch"`)
+|     0 |     8 | file kind (should be `"BinFile␣"` or `"StabArch"`)
 |     8 |     4 | version (`0xYYYYMMDD`)
 |    12 |    16 | SML/NJ version as space-padded string (_e.g._, `"2025.2-rc1␣␣␣␣␣␣"`).
 |    28 |     4 | number of sections (`ns`)
 |====
 
-The current file-format version is `0x20250401`.
+The current file-format version is `0x20250801`.  One can distinguish between an
+https://github.com/smlnj/.github/wiki/Binfile-Format-and-Linking[old format
+binfile] and the new format by reading the first 12 bytes of the header and
+examining the version field.
 
-A section descriptor is a 16-byte record with the following layout:
+Following the binfile header is the section-descriptor table, which is a sequence
+of 16-byte records with the following layout:
 
 [cols=">6m,>1m,<30a",options="header"]
 |====
 | Start | Size | Description
-|     0 |    4 | section tag (4-character space-padded string)
+|     0 |    4 | section kind (4-character space-padded string)
 |     4 |    4 | flags (reserved for future use)
-|     8 |    4 | offset of the section from beginning of the binfile
-|    12 |    4 | size of the section in bytes
+|     8 |    4 | 8-byte offset of the section from beginning of the binfile
+|    12 |    4 | size of the section in 8-byte words
 |====
 
+The use of scaled 32-bit offset and size fields limits the effective size of
+binfiles to no more than 32Gb, which should be adequate even for very large
+archives.
 
 == Binfile Sections
 
@@ -126,7 +136,7 @@ where leaves have the form `NODE []` and the integers specify
 indices into the record structure that represents the module.
 
 Leaves in this tree have the form `NODE []`.  Trees are serialized
-in a left-to-right preorder; `NODE l` is represented by the integer
+in left-to-right preorder; `NODE l` is represented by the integer
 `n` (where `n` is the length of `l`) followed by `n` serialized
 subtrees with type `int * node`.   Each subcomponent
 consists of the integer selector followed by the corresponding
