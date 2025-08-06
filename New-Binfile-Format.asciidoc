@@ -29,9 +29,9 @@ is a container of information about a given **SML** compilation unit, while a
 *stable archive* is a collection of regular binfiles.  Integer fields (lengths
 _etc._) are encoded as unsigned 32-bit integers in little-endian
 format.{empty}footnote:[
-  The old binfile format uses big-endian representations, but since all of the
-  systems supported by the new format are little-endian, we have changed that
-  convention.
+  The {old-format}[old binfile format] uses big-endian representations, but since
+  all of the systems supported by the new format are little-endian, we have
+  changed that convention.
 ] and other fields are represented as sequences of bytes.  The size of the
 components of a binfile (_i.e._, headers and data blocks) are always multiples
 of 8 bytes and, thus, always begin on an 8-byte-aligned offset from the beginning
