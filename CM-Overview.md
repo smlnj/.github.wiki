@@ -5,9 +5,9 @@ and has been lightly edited to convert it to Markdown.
 
 The operation of CM can be understood best by looking at its most
 central datastructure: the dependency graph.  You can find the
-definitions of its associated types in depend/graph.sml.  There is
+definitions of its associated types in `depend/graph.sml`.  There is
 also a coarse-grain "group graph" data structure.  Its definition is
-in depend/ggraph.sml.
+in `depend/ggraph.sml`.
 
 One can roughly divide CM into front-end and back-end.  It is the
 front-end's responsibility to establish the dependency graph for a
@@ -33,18 +33,18 @@ dependency graph incrementally with help from the dependency analyzer.
 The dependency analyzer must inspect the ML source code of the
 project.  Within CM, handling of ML source code is centralized -- all
 information pertaining to one ML source file is bundled as an abstract
-data type (SmlInfo.info).  You find the definition (and the
-implementation) of that type in smlfile/smlinfo.sml.  In particular,
+data type (`SmlInfo.info`).  You find the definition (and the
+implementation) of that type in `smlfile/smlinfo.sml`.  In particular,
 one important optimization that saves many repeated invocations of
 the compiler's parser is to strip the ML abstract syntax tree from all
 unnecessary (as far as CM is concerned) information and store the
 "compressed" version in some sort of cache.  I call such compressed ML
 syntax information a "skeleton".  You find the definition of the
-skeleton type in smlfile/skeleton.sml. Associated code is in the same
+skeleton type in `smlfile/skeleton.sml`. Associated code is in the same
 directory.
 
 The dependency analyzer operates on skeletons.  Its implementation can
-be found in depend/build.sml.
+be found in `depend/build.sml`.
 
 
 ## Privileges (Access Control)
@@ -105,8 +105,8 @@ the parser will always check and see if there is a stable container.
 If so, it will suck the dependency graph out of the container and be
 done.
 
-Because of ML's "open" feature, it sometimes is necessary for the
-dependency analyzer of a group to consult the contents (i.e., the
+Because of ML's `open` feature, it sometimes is necessary for the
+dependency analyzer of a group to consult the contents (*i.e.*, the
 definitions) of signatures, structures, or functors that are imported
 from sub-libraries.  Since the pre-computed dependency graph does not
 contain such information, it will then become necessary to recover it
@@ -125,12 +125,12 @@ Loading (stable) binfiles for the purpose of dependency analysis is
 sometimes necessary, but since it is expensive we do it as seldom as
 we can (i.e., lazily).  The implementation of this mechanism (which is
 really just a hook into the actual implementation provided by
-GenericVC) is in depend/se2dae.sml. (See the comments there.)  It is
-used in stable/stabilize.sml.  (Look for "cvtMemo"!)
+GenericVC) is in `depend/se2dae.sml`. (See the comments there.)  It is
+used in `stable/stabilize.sml`.  (Look for `cvtMemo`!)
 
 Information pertaining to members of stabilized libraries is managed
-by the abstract datatype BinInfo.info (see stable/bininfo.sml).  In
-some sense, BinInfo.info is to stabilized ML code what SmlInfo.info is
+by the abstract datatype `BinInfo.info` (see `stable/bininfo.sml`).  In
+some sense, `BinInfo.info` is to stabilized ML code what `SmlInfo.info` is
 to not-yet-stabilized ML code.
 
 By the way, only libraries can be stabilized.  A stabilized library
@@ -155,7 +155,7 @@ You will notice that one can never go from a BNODE to an SNODE.  This
 mirrors our intention that a sub-library of a stabilized library must
 also be stabilized.  From SNODEs, on the other hand, you can either go
 to other SNODEs or to BNODEs.  All the "localimports" of an SNODE
-(i.e., the imports that come from the same group/library) are also
+(*i.e.*, the imports that come from the same group/library) are also
 SNODEs.  To go to a BNODE one must look into the list of
 "globalimport"s.  Global imports refer to "far" nodes -- nodes that
 are within other groups/libraries.  The edge that goes to such a node
@@ -168,11 +168,11 @@ Impexps are essentially just farsbnodes, but they also contain the
 dependency analyzers "analysis environment" which contains information
 about the actual definition (contents) of exported
 structures/functors.  As said earlier, this is necessary to handle the
-"open" construct of ML.
+`open` construct of ML.
 
 The exports of a group/library are then simply represented by a
 mapping from exported symbols to corresponding impexps. (See
-depend/ggraph.sml.)
+`depend/ggraph.sml`.)
 
 
 ## Recompilation and Execution
@@ -182,16 +182,16 @@ recompilation traversals and execution (link-) traversals
 (`compile/generic.sml`).  The decision of which kind of traversal is
 implemented comes from the functor argument: the "compilation type".
 A signature describing compilation types abstractly is in
-compile/compile-type.sml.  In essence, it provides compilation
+`compile/compile-type.sml`.  In essence, it provides compilation
 environments and associated operations abstractly.
 
 Concrete instantiations of this signature are in compile/recomp.sml
-and in compile/exec.sml.  As you will see, these are also implemented
+and in `compile/exec.sml`.  As you will see, these are also implemented
 as functors parameterized by an abstraction of "persistent state".
 Persistent state is used to remember the results of traversals from
 invocation to invocation of CM.  This avoids needless recompilation in
 the case of recomp.sml and facilitates sharing of dynamic values in
-the case of exec.sml.  (However, the two cases are otherwise quite
+the case of `exec.sml`.  (However, the two cases are otherwise quite
 dissimilar.)
 
 Persistent state comes in two varieties: "recomp" and "full".  Full
