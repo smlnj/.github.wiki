@@ -73,6 +73,10 @@ the **SML/NJ** implementation.
   -- this document describes the source-code edits required to modify **LLVM**
   for use as a code generator for **SML/NJ**.
 
+* [[CM Overview]]
+  -- this document gives an overview of the internals of the **Compilation
+  Manager**.
+
 ## Notes
 
 Random notes related to the implementation.  These usually serve as a place
