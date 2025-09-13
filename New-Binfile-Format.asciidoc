@@ -142,35 +142,18 @@ consists of the integer selector followed by the corresponding
 serialized tree.
 
 Integer values in the import tree area (lengths and selectors) are
-unsigned and are written in "packed" integer format. In particular,
-this means that values in the range `0..127` are represented by
-only one byte.  Conceptually, the following pickling routine is used:
-
-[source,c]
-----------
-void recur_write_ul (uint32_t l, FILE *file)
-{
-    if (l != 0) {
-        recur_write_ul (l >> 7, file);
-        putc ((l & 0x7f) | 0x80, file);
-    }
-}
-
-void write_ul (uint32_t, FILE *file)
-{
-    recur_write_ul (l >> 7, file);
-    putc (l & 0x7f, file);
-}
-----------
+unsigned and are written using the https://en.wikipedia.org/wiki/LEB128[LEB128]
+encoding.
 
 === Export PID Section
 
-The export PID section (tag `"EXPT"`) contains either zero or one export PIDs;
-thus its length will either be `0` or `16` bytes.
+If present, the export PID section (tag `"EXPT"`) contains exactly one export PIDs;
+thus its length will always be `16` bytes.
 
 === CM Information Section
 
-The CM section (tag `"PIDS"`) consists of a sequence of PIDs (16 bytes each).
+The CM section (tag `"PIDS"`) consists of a 32-bit integer specifying the number
+of PIDs followed by a sequence of PIDs (16 bytes each).
 
 Note that in the {old-format}[old binfile format], the first PID in the list
 was the static-environment PID.  In the new binfile format, we have moved that
@@ -189,8 +172,9 @@ for generating the literal vector for a compilation unit.
 === Code Section
 
 Code sections (tag `"CODE"`) contain native machine code.
-A code section begins with a 32-bit integer offset of the entry point (in practice,
-this field is always `0`) followed by the machine code.
+A code section begins with a packed integer, which is the offset of
+the code's entry point (in practice, this field is always `0`) followed
+by the machine code.
 
 === CFG Pickle Section
 

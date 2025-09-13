@@ -138,7 +138,7 @@ indices into the record structure that represents the module.
 Leaves in this tree have the form `NODE []`.  Trees are serialized
 in a left-to-right preorder; `NODE l` is represented by the integer
 `n` (where `n` is the length of `l`) followed by `n` serialized
-subtrees with type `int * node`.   Each subcomponent
+subtrees with type `int * tree`.   Each subcomponent
 consists of the integer selector followed by the corresponding
 serialized tree.
 
