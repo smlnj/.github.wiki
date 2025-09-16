@@ -185,7 +185,9 @@ to the LLVM code generator during bootstrapping.
 === Static Environment Section
 
 The static environment section (tag `"SENV"`) consists of the environment PID (16 bytes)
-followed by the pickle of the static environment for the binfile.
+followed by an optional pickle of the static environment.  If the pickle is present,
+it is proceeded by a packed integer specifying its length in bytes, since the padding
+may confuse the unpickler.
 
 === Library Stamp Section
 
