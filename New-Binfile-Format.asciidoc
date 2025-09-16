@@ -197,6 +197,7 @@ the library defined by a stable archive.  This section only appears in stable ar
 === Dependency Graph Section
 
 The pickled dependency graph section (tag `"PDGR"`) only appears in stable archives.
+It consists of a packed integer length in bytes followed by the pickle bytes.
 See `cm/stable/stabilize.sml` for information about the dependency graph.
 
 === Padding Section
