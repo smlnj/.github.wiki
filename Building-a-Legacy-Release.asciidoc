@@ -24,7 +24,7 @@ The main steps in building a release are as follows:
 
 . Create the directory on the University of Chicago servers
   to contain the release;
-  *i.e.*, ``/stage/web_static/htdocs/dist/working/__$VERSION__``.
+  *i.e.*, ``/stage/web_static/smlnj/htdocs/dist/working/__$VERSION__``.
 
 . Write the ``__$VERSION__-README.adoc`` file and commit it.
   Also update the `HISTORY.txt` file.
