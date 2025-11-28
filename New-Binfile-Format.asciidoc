@@ -67,7 +67,8 @@ of 16-byte records with the following layout:
 
 The use of scaled 32-bit offset and size fields limits the effective size of
 binfiles to no more than 32Gb, but this limit should be adequate (even for
-very large archives).
+very large archives).  Note that because of the scaling, we add padding to
+the end of sections to bring their size to a multiple of 8 bytes.
 
 == Binfile Sections
 
@@ -173,8 +174,9 @@ for generating the literal vector for a compilation unit.
 
 Code sections (tag `"CODE"`) contain native machine code.
 A code section begins with a packed integer, which is the offset of
-the code's entry point (in practice, this field is always `0`) followed
-by the machine code.
+the code's entry point (in practice, this field is always `0`), followed
+by a packed integer that specifies the length of the code, followed
+by the machine-code bytes.
 
 === CFG Pickle Section
 
