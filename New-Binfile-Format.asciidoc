@@ -173,8 +173,8 @@ thus its length will always be `16` bytes.
 
 === CM Information Section
 
-The CM section (tag `"PIDS"`) consists of a 32-bit integer specifying the number
-of PIDs followed by a sequence of PIDs (16 bytes each).
+The CM section (tag `"PIDS"`) consists of a sequence of PIDs.
+The number of bits is determined by dividing the size of the section by 16.
 
 Note that in the {old-format}[old binfile format], the first PID in the list
 was the static-environment PID.  In the new binfile format, we have moved that
