@@ -34,23 +34,25 @@ from the beginning of the binfile.
 
 === Basic Types
 
-There are three standard types used in the representation of binfiles (in addition
+There are several standard types used in the representation of binfiles (in addition
 to the section-specific encodings).
 
-* Fixed length strings contain printable ASCII characters are padded to their
-  length with spaces.
+* `STRn` -- A fixed length string of `n` printable ASCII characters, which is
+  padded (if necessary) with spaces.
 
-* Little-endian 32-bit unsigned integers.{empty}footnote:[
+* `UINT` -- A 32-bit, little-endian, unsigned integer.{empty}footnote:[
     The {old-format}[old binfile format] used big-endian representations, but since
     all of the systems supported by the new format are little-endian, we have
     changed that convention.
   ]
 
-* Packed unsigned integers encoded in the https://en.wikipedia.org/wiki/LEB128[LEB128]
+* `PINT` -- A packed, unsigned integer encoded in the https://en.wikipedia.org/wiki/LEB128[LEB128]
   variable-length encoding format.{empty}footnote:[
     The {old-format}[old binfile format] used a bespoke variable-length encoding
     that is similar LEB128, except that it is big endian.
   ]
+
+* `PID` -- A 16-byte persistent identifier used to uniquely identify modules.
 
 
 === File Header
@@ -126,11 +128,11 @@ the architecture and operating system for the binfile.  As an optimization,
 a stable archive can contain an information section that covers all of the
 contained binfiles.  The layout of the information section is simple:
 
-[cols=">3m,>3m,<30a",options="header"]
+[cols=">3m,>3m,^4m,<30a",options="header"]
 |====
-| Start | Size | Description
-|     0 |    8 | architecture as space-padded string (_e.g._, `"amd64␣␣␣"`).
-|     8 |    8 | operating system as space-padded string (_e.g._, `"darwin␣␣"`).
+| Start | Size | Type | Description
+|     0 |    8 | STR8 | architecture as space-padded string (_e.g._, `"amd64␣␣␣"`).
+|     8 |    8 | STR8 | operating system as space-padded string (_e.g._, `"darwin␣␣"`).
 |====
 
 === Import Tree Sections
