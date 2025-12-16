@@ -65,6 +65,7 @@ Note, if there is a problem that requires changes to the repository after the
 release has been tagged, one can delete the tag (remotely and locally)
 as follows:
 
+[source,shell,subs="+quotes"]
 ----
 git push --delete origin v__$VERSION__
 git tag -d v__$VERSION__
