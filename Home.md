@@ -9,3 +9,6 @@ resource.
   proposals for future improvements to the system.
 
 * [[Instructions for building a release of the legacy system|Building-a-Legacy-Release]].
+
+* [[Instructions for building a release of the development system|Building-a-Release]].
+

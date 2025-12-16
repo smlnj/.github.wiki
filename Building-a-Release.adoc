@@ -1,5 +1,5 @@
 :Author: John Reppy
-:Date: 2024-07-07
+:Date: 2025-12-16
 :stem: asciimath
 :source-highlighter: pygments
 
@@ -7,6 +7,10 @@ This page documents the steps required to build a release of the development
 version of the **SML/NJ** system.  The parts related to uploading the
 release for distribution assume access to the University of Chicago
 Computer Science Department's systems.
+
+For the legacy repository, see the
+https://github.com/smlnj/.github/wiki/Building-a-Legacy-Release[_Instructions for
+Building a Legacy Release_] in the Wiki.
 
 == Conventions
 
@@ -52,6 +56,9 @@ echo $VERSION > config/version
 echo $DATE > config/releasedate
 git push -a -m "preparing release $VERSION"
 ----
+
+The bug-report template should also be updated to include the new release.
+You can find this file at `__$ROOTDIR__/.github/ISSUE_TEMPLATE/00_bug_report.yaml`
 
 Then one can tag the release both locally and remotely.
 
