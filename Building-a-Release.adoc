@@ -23,6 +23,8 @@ https://github.com/smlnj/smlnj[development repository].
 
 The main steps in building a release are as follows:
 
+. Prepare the release
+
 . Clone a fresh copy of the repository
 
 . Download the bin files for the previous version and then build
@@ -39,38 +41,55 @@ The main steps in building a release are as follows:
 
 == Detailed Instructions
 
-. Clone a fresh copy of the repository
-+
+=== Prepare the Release
+
+To prepare the release, one needs to first update the `version` and `releasedate`
+files in the repository.
+
+[source,shell]
+----
+echo $VERSION > config/version
+echo $DATE > config/releasedate
+git push -a -m "preparing release $VERSION"
+----
+
+Then one can tag the release both locally and remotely.
+
+[source,shell,subs="+quotes"]
+----
+git tag -a v__$VERSION__ -m "release __$VERSION__"
+git push origin tag v__$VERSION__
+----
+
+Note, if there is a problem that requires changes to the repository after the
+release has been tagged, one can delete the tag (remotely and locally)
+as follows:
+
+----
+git push --delete origin v__$VERSION__
+git tag -d v__$VERSION__
+----
+
+and then retag the release.
+
+=== Clone a fresh copy of the repository
+
 [source,shell]
 ----
 git clone --recurse-submodules git@github.com:smlnj/smlnj.git
 ----
 
-. Download the bin files for the previous version
-+
+=== Download the bin files for the previous version
+
 [source,shell]
 ----
 cd smlnj
 curl -O https://smlnj.org/dist/working/2024.1/boot.amd64-unix.tgz
 ----
 
-. Build the system with cross-compilation support
-+
+=== Build the system with cross-compilation support
+
 [source,shell]
 ----
 build.sh -dev
-----
-
-=== Building `.bin` Files
-
-[source,shell]
-----
-echo $VERSION > config/version
-echo $DATE > config/releasedate
-----
-
-[source,shell]
-----
-cmb-make ../bin/sml
-makeml
 ----
