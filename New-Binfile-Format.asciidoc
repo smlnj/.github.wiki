@@ -26,7 +26,7 @@ modular analysis.
 A *binfile* is a machine-independent container format that is organized into
 a sequence of *sections*.  There are two forms of binfiles: a regular binfile
 is a container of information about a given **SML** compilation unit, while a
-*stable archive* is a collection of regular binfiles.
+<<stable-archives,**stable archive**>> is a collection of regular binfiles.
 
 === Basic Types
 
@@ -244,3 +244,10 @@ See `cm/stable/stabilize.sml` for information about the dependency graph.
 
 A padding section (tag "PAD␣") covers an unused portion of the binfile.  It can
 be used to force alignment of the following section and should be zero-filled.
+
+== Stable Archives
+
+Stable archives are used to collect together the binfiles of a library that
+is **stable**.
+
+TODO
