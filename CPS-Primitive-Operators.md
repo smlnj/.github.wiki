@@ -1,6 +1,8 @@
 
 This document describes the CPS primitive operators that are defined in the
-`CPS.P` structure.
+`CPS.P` structure as implemented in the [development repository](
+https://github.com/smlnj/smlnj).  See the [[Legacy CPS Primitive Operators]] page
+for a description of the IR in the [legacy repository](https://github.com/smlnj/legacy).
 
 ## Representing type information
 
@@ -12,7 +14,7 @@ datatype cty
   | PTRt of pkind       (* pointer *)
   | FUNt                (* function? *)
   | FLTt of int         (* float of given size *)
-  | CNTt                (* continuation *)
+  | CNTt of cty list    (* continuation *)
 ```
 
 The primitive type structure distinguishes between three different
@@ -209,15 +211,14 @@ The `pure` datatype collects together operations that cannot cause an exception.
       - `XORB` -- bitwise-exclusive-or operation.
       - `ANDB` -- bitwise-and operation.
       - `NOTB` -- bitwise logical-negation operation.
+      - `CNTPOP` -- count the number of set bits in a word
+      - `CNTLZ` -- count the number of leading zeros in a word
+      - `CNTTZ` --count the number of trailing zeros in a word
+      - `ROTL` -- rotate left
+      - `ROTR` -- rotate rigght
       - `FDIV` -- floating-point division.
       - `FABS` -- floating-point absolute value.
       - `FSQRT` -- floating-point square-root operation.  This operation is
-	in only used on systems that have hardware support for the operation.
-      - `FSIN` -- floating-point sine operation.  This operation is
-	in only used on systems that have hardware support for the operation.
-      - `FCOS` -- floating-point cosine operation.  This operation is
-	in only used on systems that have hardware support for the operation.
-      - `FTAN` -- floating-point tangent operation.  This operation is
 	in only used on systems that have hardware support for the operation.
 
     The definition of the `pureop` datatype is in the `ArithOps` structure.
@@ -321,3 +322,9 @@ The `pure` datatype collects together operations that cannot cause an exception.
     sequences of other sizes and types.  There should be matching `RAWSUBSCRIPTV`
     and `RAWUPDATE` primops to support the exposed representation of arrays and
     vectors as described above.
+
+## Changes
+
+  * The continuation type (`CNTt`) now includes the argument types of the continuation.
+
+  * Additional bit-level operators have been added to the `pureop` datatype.
