@@ -77,6 +77,16 @@ the **SML/NJ** implementation.
   -- this document gives an overview of the internals of the **Compilation
   Manager**.
 
+## Legacy Internals
+
+These documents describe the internals of the Legacy system.
+
+* [[CPS Primitive Operators|Legacy-CPS-Primitive-Operators]]
+  -- describes the semantics of the CPS primitive operations
+
+* [[Runtime Representations|Legacy-Runtime-Representations]]
+  -- describes the runtime representations in the 32-bit legacy system.
+
 ## Notes
 
 Random notes related to the implementation.  These usually serve as a place
