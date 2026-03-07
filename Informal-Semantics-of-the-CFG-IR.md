@@ -15,7 +15,7 @@ is defined by registers, which can be divided into four groups.
 The state registers are implicit in the **CFG** and are used to support
 heap allocation and garbage collection.
 
-* The allocation pointer specifies the next word in the nursery to allocated.
+* The allocation pointer specifies the next word in the nursery to be allocated.
 
 * The limit pointer points to an address a fixed distance below the end of
   the nursery.  The distance between the limit pointer and the end of the
@@ -41,7 +41,7 @@ The global **SML** registers are accessed via special instructions in the **CFG*
 
 The remaining registers are general-purpose registers that are used to
 pass function arguments and for intermediate results.  The number of
-registers available depends on the target hardware.  In the **CFG**
+available registers depends on the target hardware.  In the **CFG**
 representation, the registers correspond to variables that have integer
 or pointer type.  If there are more live variables than available
 registers, the native code generator is responsible for register allocating and
