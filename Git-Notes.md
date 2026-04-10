@@ -47,3 +47,18 @@ git pull --recurse-submodules
 ```bash
 git submodule add https://github.com/smlnj/smlnj-llvm-18.1.git llvm18
 ```
+
+## Tagging the repository
+
+To add a tag `$TAG`
+```bash
+git tag -a $TAG -m "some comment"
+git push origin tag $TAG
+```
+
+To remove a tag
+```bash
+git push --delete origin $TAG
+git tag -d $TAG
+```
+
