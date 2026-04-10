@@ -3,7 +3,7 @@ the **SML/NJ** development branch.
 
 ## Checkout
 
-```bash
+```console
 git clone --recurse-submodules git@github.com:smlnj/smlnj.git
 ```
 
@@ -15,7 +15,7 @@ Note that the name of the *LLVM* submodule
 changes over time as we update the version of *LLVM* that
 we are using.
 
-```bash
+```console
 # switch to the submodule directory
 cd runtime/llvm10
 
@@ -38,26 +38,26 @@ git push
 Include the `--recurse-submodules` option when pulling the code to ensure
 that we get any changes to the submodule.
 
-```bash
+```console
 git pull --recurse-submodules
 ```
 
 ## Adding a new version of LLVM as a submodule
 
-```bash
+```console
 git submodule add https://github.com/smlnj/smlnj-llvm-18.1.git llvm18
 ```
 
 ## Tagging the repository
 
 To add a tag `$TAG`
-```bash
+```console
 git tag -a $TAG -m "some comment"
 git push origin tag $TAG
 ```
 
 To remove a tag
-```bash
+```console
 git push --delete origin $TAG
 git tag -d $TAG
 ```
