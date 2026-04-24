@@ -83,7 +83,7 @@ Starting with version 2021.1, the 16-byte magic string has been replaced with a
     the date of the version as an eight-digit hexidecimal number (__YYYYMMDD__).
   * The next 12 bytes are a space-padded ASCII string that specifies the architecture
     (as previously specified in the magic string).
-  * The last 16 bytes are a space-padded ASCII string that ASCII  the **SML/NJ**
+  * The last 16 bytes are a space-padded ASCII string that specifies the **SML/NJ**
     version number (as previously specified in the magic string).  The format of
     the version number is a sequence of two or three decimal numbers separated
     by periods followed by an optional suffix (__e.g.__, `"2021.1-rc1"`).
