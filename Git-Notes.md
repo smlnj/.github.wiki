@@ -17,7 +17,7 @@ we are using.
 
 ```console
 # switch to the submodule directory
-cd runtime/llvm10
+cd runtime/llvm21
 
 # checkout the main branch
 git checkout main
@@ -45,7 +45,7 @@ git pull --recurse-submodules
 ## Adding a new version of LLVM as a submodule
 
 ```console
-git submodule add https://github.com/smlnj/smlnj-llvm-18.1.git llvm18
+git submodule add https://github.com/smlnj/smlnj-llvm-21.1.git llvm21
 ```
 
 ## Tagging the repository
