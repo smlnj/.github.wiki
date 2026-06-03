@@ -33,6 +33,17 @@ git commit -a -m "update version of code generator submodule"
 git push
 ```
 
+To remove the old version of the module
+
+```console
+git rm runtime/old
+git commit -m "remove old submodule"
+git push
+```
+
+Note that the submodule will persist in the `.git` subdirectory.
+
+
 ## Update a copy of the repository
 
 Include the `--recurse-submodules` option when pulling the code to ensure
