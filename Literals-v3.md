@@ -57,7 +57,7 @@ where
 
 * `maxstk` is the maximum stack depth required, and
 
-* `wordsz` is the size of an ML value (32 or 64)
+* `wordsz` is the size of an ML value (should be 64)
 
 * `maxsaved` is the number of saved literals (used for sharing)
 
