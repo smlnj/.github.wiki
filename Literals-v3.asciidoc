@@ -1,5 +1,5 @@
 :Author: John Reppy
-:Date: 2020-09-10
+:Date: 2026-09-12
 :stem: asciimath
 :source-highlighter: pygments
 
@@ -199,262 +199,262 @@ In the encoding below, we use the following conventions:
 
 [cols="^4a,^2a,^2a,^5a,<15a",options="header"]
 |====
-| Opcode (bits) | Opcode (hex) | Length | Operation | Description |
-| `00000000` | `0x00` | stem:[1] | *INT63*(0)  | push tagged literal value `0`  |
-| `00000001` | `0x01` | stem:[1] | *INT63*(1)  | push tagged literal value `1`  |
-| `00000010` | `0x02` | stem:[1] | *INT63*(2)  | push tagged literal value `2`  |
-| `00000011` | `0x03` | stem:[1] | *INT63*(3)  | push tagged literal value `3`  |
-| `00000100` | `0x04` | stem:[1] | *INT63*(4)  | push tagged literal value `4`  |
-| `00000101` | `0x05` | stem:[1] | *INT63*(5)  | push tagged literal value `5`  |
-| `00000110` | `0x06` | stem:[1] | *INT63*(6)  | push tagged literal value `6`  |
-| `00000111` | `0x07` | stem:[1] | *INT63*(7)  | push tagged literal value `7`  |
-| `00001000` | `0x08` | stem:[1] | *INT63*(8)  | push tagged literal value `8`  |
-| `00001001` | `0x09` | stem:[1] | *INT63*(9)  | push tagged literal value `9`  |
-| `00001010` | `0x0A` | stem:[1] | *INT63*(10) | push tagged literal value `10` |
-| `00001011` | `0x0B` | stem:[1] | *INT63*(11) | push tagged literal value `11` |
-| `00001100` | `0x0C` | stem:[1] | *INT63*(12) | push tagged literal value `12` |
-| `00001101` | `0x0D` | stem:[1] | *INT63*(13) | push tagged literal value `13` |
-| `00001110` | `0x0E` | stem:[1] | *INT63*(14) | push tagged literal value `14` |
-| `00001111` | `0x0F` | stem:[1] | *INT63*(15) | push tagged literal value `15` |
-| `00010000` | `0x10` | stem:[1] | *INT63*(16) | push tagged literal value `16` |
-| `00010001` | `0x11` | stem:[1] | *INT63*(17) | push tagged literal value `17` |
-| `00010010` | `0x12` | stem:[1] | *INT63*(18) | push tagged literal value `18` |
-| `00010011` | `0x13` | stem:[1] | *INT63*(19) | push tagged literal value `19` |
-| `00010100` | `0x14` | stem:[1] | *INT63*(20) | push tagged literal value `20` |
-| `00010101` | `0x15` | stem:[1] | *INT63*(21) | push tagged literal value `21` |
-| `00010110` | `0x16` | stem:[1] | *INT63*(22) | push tagged literal value `22` |
-| `00010111` | `0x17` | stem:[1] | *INT63*(23) | push tagged literal value `23` |
-| `00011000` | `0x18` | stem:[1] | *INT63*(24) | push tagged literal value `24` |
-| `00011001` | `0x19` | stem:[1] | *INT63*(25) | push tagged literal value `25` |
-| `00011010` | `0x1A` | stem:[1] | *INT63*(26) | push tagged literal value `26` |
-| `00011011` | `0x1B` | stem:[1] | *INT63*(27) | push tagged literal value `27` |
-| `00011100` | `0x1C` | stem:[1] | *INT63*(28) | push tagged literal value `28` |
-| `00011101` | `0x1D` | stem:[1] | *INT63*(29) | push tagged literal value `29` |
-| `00011110` | `0x1E` | stem:[1] | *INT63*(30) | push tagged literal value `30` |
-| `00011111` | `0x1F` | stem:[1] | *INT63*(31) | push tagged literal value `31` |
-| `00100000` | `0x20` | stem:[1] | *INT63*(-32) | push tagged literal value `~32` |
-| `00100000` | `0x20` | stem:[1] | *INT63*(~32) | push tagged literal value `~32` |
-| `00100001` | `0x21` | stem:[1] | *INT63*(~31) | push tagged literal value `~31` |
-| `00100010` | `0x22` | stem:[1] | *INT63*(~30) | push tagged literal value `~30` |
-| `00100011` | `0x23` | stem:[1] | *INT63*(~29) | push tagged literal value `~29` |
-| `00100100` | `0x24` | stem:[1] | *INT63*(~28) | push tagged literal value `~28` |
-| `00100101` | `0x25` | stem:[1] | *INT63*(~27) | push tagged literal value `~27` |
-| `00100110` | `0x26` | stem:[1] | *INT63*(~26) | push tagged literal value `~26` |
-| `00100111` | `0x27` | stem:[1] | *INT63*(~25) | push tagged literal value `~25` |
-| `00101000` | `0x28` | stem:[1] | *INT63*(~24) | push tagged literal value `~24` |
-| `00101001` | `0x29` | stem:[1] | *INT63*(~23) | push tagged literal value `~23` |
-| `00101010` | `0x2A` | stem:[1] | *INT63*(~22) | push tagged literal value `~22` |
-| `00101011` | `0x2B` | stem:[1] | *INT63*(~21) | push tagged literal value `~21` |
-| `00101100` | `0x2C` | stem:[1] | *INT63*(~20) | push tagged literal value `~20` |
-| `00101101` | `0x2D` | stem:[1] | *INT63*(~19) | push tagged literal value `~19` |
-| `00101110` | `0x2E` | stem:[1] | *INT63*(~18) | push tagged literal value `~18` |
-| `00101111` | `0x2F` | stem:[1] | *INT63*(~17) | push tagged literal value `~17` |
-| `00110000` | `0x30` | stem:[1] | *INT63*(~16) | push tagged literal value `~16` |
-| `00110001` | `0x31` | stem:[1] | *INT63*(~15) | push tagged literal value `~15` |
-| `00110010` | `0x32` | stem:[1] | *INT63*(~14) | push tagged literal value `~14` |
-| `00110011` | `0x33` | stem:[1] | *INT63*(~13) | push tagged literal value `~13` |
-| `00110100` | `0x34` | stem:[1] | *INT63*(~12) | push tagged literal value `~12` |
-| `00110101` | `0x35` | stem:[1] | *INT63*(~11) | push tagged literal value `~11` |
-| `00110110` | `0x36` | stem:[1] | *INT63*(~10) | push tagged literal value `~10` |
-| `00110111` | `0x37` | stem:[1] | *INT63*(~9) | push tagged literal value `~9` |
-| `00111000` | `0x38` | stem:[1] | *INT63*(~8) | push tagged literal value `~8` |
-| `00111001` | `0x39` | stem:[1] | *INT63*(~7) | push tagged literal value `~7` |
-| `00111010` | `0x3A` | stem:[1] | *INT63*(~6) | push tagged literal value `~6` |
-| `00111011` | `0x3B` | stem:[1] | *INT63*(~5) | push tagged literal value `~5` |
-| `00111100` | `0x3C` | stem:[1] | *INT63*(~4) | push tagged literal value `~4` |
-| `00111101` | `0x3D` | stem:[1] | *INT63*(~3) | push tagged literal value `~3` |
-| `00111110` | `0x3E` | stem:[1] | *INT63*(~2) | push tagged literal value `~2` |
-| `00111111` | `0x3F` | stem:[1] | *INT63*(~1) | push tagged literal value `~1` |
-| `01000000` | `0x40` | stem:[1] | *INT64*(0) | push 64-bit raw literal value `0` |
-| `01000001` | `0x41` | stem:[1] | *INT64*(1) | push 64-bit raw literal value `1` |
-| `01000010` | `0x42` | stem:[1] | *INT64*(2) | push 64-bit raw literal value `2` |
-| `01000011` | `0x43` | stem:[1] | *INT64*(3) | push 64-bit raw literal value `3` |
-| `01000100` | `0x44` | stem:[1] | *INT64*(4) | push 64-bit raw literal value `4` |
-| `01000101` | `0x45` | stem:[1] | *INT64*(5) | push 64-bit raw literal value `5` |
-| `01000110` | `0x46` | stem:[1] | *INT64*(6) | push 64-bit raw literal value `6` |
-| `01000111` | `0x47` | stem:[1] | *INT64*(7) | push 64-bit raw literal value `7` |
-| `01001000` | `0x48` | stem:[1] | *INT64*(8) | push 64-bit raw literal value `8` |
-| `01001001` | `0x49` | stem:[1] | *INT64*(9) | push 64-bit raw literal value `9` |
-| `01001010` | `0x4A` | stem:[1] | *INT64*(10) | push 64-bit raw literal value `10` |
-| `01001011` | `0x4B` | stem:[1] | *INT64*(11) | push 64-bit raw literal value `11` |
-| `01001100` | `0x4C` | stem:[1] | *INT64*(12) | push 64-bit raw literal value `12` |
-| `01001101` | `0x4D` | stem:[1] | *INT64*(13) | push 64-bit raw literal value `13` |
-| `01001110` | `0x4E` | stem:[1] | *INT64*(14) | push 64-bit raw literal value `14` |
-| `01001111` | `0x4F` | stem:[1] | *INT64*(15) | push 64-bit raw literal value `15` |
-| `01010000` | `0x50` | stem:[1] | *INT64*(16) | push 64-bit raw literal value `16` |
-| `01010001` | `0x51` | stem:[1] | *INT64*(17) | push 64-bit raw literal value `17` |
-| `01010010` | `0x52` | stem:[1] | *INT64*(18) | push 64-bit raw literal value `18` |
-| `01010011` | `0x53` | stem:[1] | *INT64*(19) | push 64-bit raw literal value `19` |
-| `01010100` | `0x54` | stem:[1] | *INT64*(20) | push 64-bit raw literal value `20` |
-| `01010101` | `0x55` | stem:[1] | *INT64*(21) | push 64-bit raw literal value `21` |
-| `01010110` | `0x56` | stem:[1] | *INT64*(22) | push 64-bit raw literal value `22` |
-| `01010111` | `0x57` | stem:[1] | *INT64*(23) | push 64-bit raw literal value `23` |
-| `01011000` | `0x58` | stem:[1] | *INT64*(24) | push 64-bit raw literal value `24` |
-| `01011001` | `0x59` | stem:[1] | *INT64*(25) | push 64-bit raw literal value `25` |
-| `01011010` | `0x5A` | stem:[1] | *INT64*(26) | push 64-bit raw literal value `26` |
-| `01011011` | `0x5B` | stem:[1] | *INT64*(27) | push 64-bit raw literal value `27` |
-| `01011100` | `0x5C` | stem:[1] | *INT64*(28) | push 64-bit raw literal value `28` |
-| `01011101` | `0x5D` | stem:[1] | *INT64*(29) | push 64-bit raw literal value `29` |
-| `01011110` | `0x5E` | stem:[1] | *INT64*(30) | push 64-bit raw literal value `30` |
-| `01011111` | `0x5F` | stem:[1] | *INT64*(31) | push 64-bit raw literal value `31` |
-| `01100000` | `0x60` | stem:[1] | *INT64*(~32) | push 64-bit raw literal value `~32` |
-| `01100001` | `0x61` | stem:[1] | *INT64*(~31) | push 64-bit raw literal value `~31` |
-| `01100010` | `0x62` | stem:[1] | *INT64*(~30) | push 64-bit raw literal value `~30` |
-| `01100011` | `0x63` | stem:[1] | *INT64*(~29) | push 64-bit raw literal value `~29` |
-| `01100100` | `0x64` | stem:[1] | *INT64*(~28) | push 64-bit raw literal value `~28` |
-| `01100101` | `0x65` | stem:[1] | *INT64*(~27) | push 64-bit raw literal value `~27` |
-| `01100110` | `0x66` | stem:[1] | *INT64*(~26) | push 64-bit raw literal value `~26` |
-| `01100111` | `0x67` | stem:[1] | *INT64*(~25) | push 64-bit raw literal value `~25` |
-| `01101000` | `0x68` | stem:[1] | *INT64*(~24) | push 64-bit raw literal value `~24` |
-| `01101001` | `0x69` | stem:[1] | *INT64*(~23) | push 64-bit raw literal value `~23` |
-| `01101010` | `0x6A` | stem:[1] | *INT64*(~22) | push 64-bit raw literal value `~22` |
-| `01101011` | `0x6B` | stem:[1] | *INT64*(~21) | push 64-bit raw literal value `~21` |
-| `01101100` | `0x6C` | stem:[1] | *INT64*(~20) | push 64-bit raw literal value `~20` |
-| `01101101` | `0x6D` | stem:[1] | *INT64*(~19) | push 64-bit raw literal value `~19` |
-| `01101110` | `0x6E` | stem:[1] | *INT64*(~18) | push 64-bit raw literal value `~18` |
-| `01101111` | `0x6F` | stem:[1] | *INT64*(~17) | push 64-bit raw literal value `~17` |
-| `01110000` | `0x70` | stem:[1] | *INT64*(~16) | push 64-bit raw literal value `~16` |
-| `01110001` | `0x71` | stem:[1] | *INT64*(~15) | push 64-bit raw literal value `~15` |
-| `01110010` | `0x72` | stem:[1] | *INT64*(~14) | push 64-bit raw literal value `~14` |
-| `01110011` | `0x73` | stem:[1] | *INT64*(~13) | push 64-bit raw literal value `~13` |
-| `01110100` | `0x74` | stem:[1] | *INT64*(~12) | push 64-bit raw literal value `~12` |
-| `01110101` | `0x75` | stem:[1] | *INT64*(~11) | push 64-bit raw literal value `~11` |
-| `01110110` | `0x76` | stem:[1] | *INT64*(~10) | push 64-bit raw literal value `~10` |
-| `01110111` | `0x77` | stem:[1] | *INT64*(~9) | push 64-bit raw literal value `~9` |
-| `01111000` | `0x78` | stem:[1] | *INT64*(~8) | push 64-bit raw literal value `~8` |
-| `01111001` | `0x79` | stem:[1] | *INT64*(~7) | push 64-bit raw literal value `~7` |
-| `01111010` | `0x7A` | stem:[1] | *INT64*(~6) | push 64-bit raw literal value `~6` |
-| `01111011` | `0x7B` | stem:[1] | *INT64*(~5) | push 64-bit raw literal value `~5` |
-| `01111100` | `0x7C` | stem:[1] | *INT64*(~4) | push 64-bit raw literal value `~4` |
-| `01111101` | `0x7D` | stem:[1] | *INT64*(~3) | push 64-bit raw literal value `~3` |
-| `01111110` | `0x7E` | stem:[1] | *INT64*(~2) | push 64-bit raw literal value `~2` |
-| `01111111` | `0x7F` | stem:[1] | *INT64*(~1) | push 64-bit raw literal value `~1` |
-| `10000000` | `0x80` | stem:[2] | *INT63*(stem:[b]) | |
-| `10000001` | `0x81` | stem:[3] | *INT63*(stem:[h]) | |
-| `10000010` | `0x82` | stem:[5] | *INT63*(stem:[w]) | |
-| `10000011` | `0x83` | stem:[9] | *INT63*(stem:[l]) | |
-| `10000100` | `0x84` | stem:[5] | *REAL32*(stem:[f]) | |
-| `10000101` | `0x85` | stem:[9] | *REAL64*(stem:[d]) | |
-| `10000110` | `0x86` | stem:[3] | *BIGINT*(`false`,stem:[uh]) | |
-| `10000111` | `0x87` | stem:[3] | *BIGINT*(`true`,stem:[uh]) | |
-| `10001000` | `0x88` | 1 | *STR(0)* | |
-| `10001001` | `0x89` | stem:[2+ub] | *STR*(stem:[ub]) | |
-| `10001010` | `0x8A` | stem:[2+uh] | *STR*(stem:[uh]) | |
-| `10001011` | `0x8B` | stem:[2+uw] | *STR*(stem:[uw]) | |
-| `10001100` | `0x8C` | stem:[1] | *UTF8*(0) | |
-| `10001101` | `0x8D` | stem:[2+n] | *UTF8*(stem:[ub]) | |
-| `10001110` | `0x8E` | stem:[3+n] | *UTF8*(stem:[uh]) | |
-| `10001111` | `0x8F` | stem:[5+n] | *UTF8*(stem:[uw]) | |
-| `10010000` | `0x90` | stem:[2] | *RAWINT*(8,8) | |
-| `10010001` | `0x91` | stem:[1] | *UNUSED* | |
-| `10010010` | `0x92` | stem:[1] | *UNUSED* | |
-| `10010011` | `0x93` | stem:[1] | *UNUSED* | |
-| `10010100` | `0x94` | stem:[2] | *RAWINT*(16,8) | |
-| `10010101` | `0x95` | stem:[3] | *RAWINT*(16,16) | |
-| `10010110` | `0x96` | stem:[1] | *UNUSED* | |
-| `10010111` | `0x97` | stem:[1] | *UNUSED* | |
-| `10011000` | `0x98` | stem:[2] | *RAWINT*(32,8) | |
-| `10011001` | `0x99` | stem:[3] | *RAWINT*(32,16) | |
-| `10011010` | `0x9A` | stem:[5] | *RAWINT*(32,32) | |
+| Opcode (bits) | Opcode (hex) | Length | Operation | Description
+| `00000000` | `0x00` | stem:[1] | *INT63*(0)  | push tagged literal value `0`
+| `00000001` | `0x01` | stem:[1] | *INT63*(1)  | push tagged literal value `1`
+| `00000010` | `0x02` | stem:[1] | *INT63*(2)  | push tagged literal value `2`
+| `00000011` | `0x03` | stem:[1] | *INT63*(3)  | push tagged literal value `3`
+| `00000100` | `0x04` | stem:[1] | *INT63*(4)  | push tagged literal value `4`
+| `00000101` | `0x05` | stem:[1] | *INT63*(5)  | push tagged literal value `5`
+| `00000110` | `0x06` | stem:[1] | *INT63*(6)  | push tagged literal value `6`
+| `00000111` | `0x07` | stem:[1] | *INT63*(7)  | push tagged literal value `7`
+| `00001000` | `0x08` | stem:[1] | *INT63*(8)  | push tagged literal value `8`
+| `00001001` | `0x09` | stem:[1] | *INT63*(9)  | push tagged literal value `9`
+| `00001010` | `0x0A` | stem:[1] | *INT63*(10) | push tagged literal value `10`
+| `00001011` | `0x0B` | stem:[1] | *INT63*(11) | push tagged literal value `11`
+| `00001100` | `0x0C` | stem:[1] | *INT63*(12) | push tagged literal value `12`
+| `00001101` | `0x0D` | stem:[1] | *INT63*(13) | push tagged literal value `13`
+| `00001110` | `0x0E` | stem:[1] | *INT63*(14) | push tagged literal value `14`
+| `00001111` | `0x0F` | stem:[1] | *INT63*(15) | push tagged literal value `15`
+| `00010000` | `0x10` | stem:[1] | *INT63*(16) | push tagged literal value `16`
+| `00010001` | `0x11` | stem:[1] | *INT63*(17) | push tagged literal value `17`
+| `00010010` | `0x12` | stem:[1] | *INT63*(18) | push tagged literal value `18`
+| `00010011` | `0x13` | stem:[1] | *INT63*(19) | push tagged literal value `19`
+| `00010100` | `0x14` | stem:[1] | *INT63*(20) | push tagged literal value `20`
+| `00010101` | `0x15` | stem:[1] | *INT63*(21) | push tagged literal value `21`
+| `00010110` | `0x16` | stem:[1] | *INT63*(22) | push tagged literal value `22`
+| `00010111` | `0x17` | stem:[1] | *INT63*(23) | push tagged literal value `23`
+| `00011000` | `0x18` | stem:[1] | *INT63*(24) | push tagged literal value `24`
+| `00011001` | `0x19` | stem:[1] | *INT63*(25) | push tagged literal value `25`
+| `00011010` | `0x1A` | stem:[1] | *INT63*(26) | push tagged literal value `26`
+| `00011011` | `0x1B` | stem:[1] | *INT63*(27) | push tagged literal value `27`
+| `00011100` | `0x1C` | stem:[1] | *INT63*(28) | push tagged literal value `28`
+| `00011101` | `0x1D` | stem:[1] | *INT63*(29) | push tagged literal value `29`
+| `00011110` | `0x1E` | stem:[1] | *INT63*(30) | push tagged literal value `30`
+| `00011111` | `0x1F` | stem:[1] | *INT63*(31) | push tagged literal value `31`
+| `00100000` | `0x20` | stem:[1] | *INT63*(-32) | push tagged literal value `~32`
+| `00100000` | `0x20` | stem:[1] | *INT63*(~32) | push tagged literal value `~32`
+| `00100001` | `0x21` | stem:[1] | *INT63*(~31) | push tagged literal value `~31`
+| `00100010` | `0x22` | stem:[1] | *INT63*(~30) | push tagged literal value `~30`
+| `00100011` | `0x23` | stem:[1] | *INT63*(~29) | push tagged literal value `~29`
+| `00100100` | `0x24` | stem:[1] | *INT63*(~28) | push tagged literal value `~28`
+| `00100101` | `0x25` | stem:[1] | *INT63*(~27) | push tagged literal value `~27`
+| `00100110` | `0x26` | stem:[1] | *INT63*(~26) | push tagged literal value `~26`
+| `00100111` | `0x27` | stem:[1] | *INT63*(~25) | push tagged literal value `~25`
+| `00101000` | `0x28` | stem:[1] | *INT63*(~24) | push tagged literal value `~24`
+| `00101001` | `0x29` | stem:[1] | *INT63*(~23) | push tagged literal value `~23`
+| `00101010` | `0x2A` | stem:[1] | *INT63*(~22) | push tagged literal value `~22`
+| `00101011` | `0x2B` | stem:[1] | *INT63*(~21) | push tagged literal value `~21`
+| `00101100` | `0x2C` | stem:[1] | *INT63*(~20) | push tagged literal value `~20`
+| `00101101` | `0x2D` | stem:[1] | *INT63*(~19) | push tagged literal value `~19`
+| `00101110` | `0x2E` | stem:[1] | *INT63*(~18) | push tagged literal value `~18`
+| `00101111` | `0x2F` | stem:[1] | *INT63*(~17) | push tagged literal value `~17`
+| `00110000` | `0x30` | stem:[1] | *INT63*(~16) | push tagged literal value `~16`
+| `00110001` | `0x31` | stem:[1] | *INT63*(~15) | push tagged literal value `~15`
+| `00110010` | `0x32` | stem:[1] | *INT63*(~14) | push tagged literal value `~14`
+| `00110011` | `0x33` | stem:[1] | *INT63*(~13) | push tagged literal value `~13`
+| `00110100` | `0x34` | stem:[1] | *INT63*(~12) | push tagged literal value `~12`
+| `00110101` | `0x35` | stem:[1] | *INT63*(~11) | push tagged literal value `~11`
+| `00110110` | `0x36` | stem:[1] | *INT63*(~10) | push tagged literal value `~10`
+| `00110111` | `0x37` | stem:[1] | *INT63*(~9) | push tagged literal value `~9`
+| `00111000` | `0x38` | stem:[1] | *INT63*(~8) | push tagged literal value `~8`
+| `00111001` | `0x39` | stem:[1] | *INT63*(~7) | push tagged literal value `~7`
+| `00111010` | `0x3A` | stem:[1] | *INT63*(~6) | push tagged literal value `~6`
+| `00111011` | `0x3B` | stem:[1] | *INT63*(~5) | push tagged literal value `~5`
+| `00111100` | `0x3C` | stem:[1] | *INT63*(~4) | push tagged literal value `~4`
+| `00111101` | `0x3D` | stem:[1] | *INT63*(~3) | push tagged literal value `~3`
+| `00111110` | `0x3E` | stem:[1] | *INT63*(~2) | push tagged literal value `~2`
+| `00111111` | `0x3F` | stem:[1] | *INT63*(~1) | push tagged literal value `~1`
+| `01000000` | `0x40` | stem:[1] | *INT64*(0) | push 64-bit raw literal value `0`
+| `01000001` | `0x41` | stem:[1] | *INT64*(1) | push 64-bit raw literal value `1`
+| `01000010` | `0x42` | stem:[1] | *INT64*(2) | push 64-bit raw literal value `2`
+| `01000011` | `0x43` | stem:[1] | *INT64*(3) | push 64-bit raw literal value `3`
+| `01000100` | `0x44` | stem:[1] | *INT64*(4) | push 64-bit raw literal value `4`
+| `01000101` | `0x45` | stem:[1] | *INT64*(5) | push 64-bit raw literal value `5`
+| `01000110` | `0x46` | stem:[1] | *INT64*(6) | push 64-bit raw literal value `6`
+| `01000111` | `0x47` | stem:[1] | *INT64*(7) | push 64-bit raw literal value `7`
+| `01001000` | `0x48` | stem:[1] | *INT64*(8) | push 64-bit raw literal value `8`
+| `01001001` | `0x49` | stem:[1] | *INT64*(9) | push 64-bit raw literal value `9`
+| `01001010` | `0x4A` | stem:[1] | *INT64*(10) | push 64-bit raw literal value `10`
+| `01001011` | `0x4B` | stem:[1] | *INT64*(11) | push 64-bit raw literal value `11`
+| `01001100` | `0x4C` | stem:[1] | *INT64*(12) | push 64-bit raw literal value `12`
+| `01001101` | `0x4D` | stem:[1] | *INT64*(13) | push 64-bit raw literal value `13`
+| `01001110` | `0x4E` | stem:[1] | *INT64*(14) | push 64-bit raw literal value `14`
+| `01001111` | `0x4F` | stem:[1] | *INT64*(15) | push 64-bit raw literal value `15`
+| `01010000` | `0x50` | stem:[1] | *INT64*(16) | push 64-bit raw literal value `16`
+| `01010001` | `0x51` | stem:[1] | *INT64*(17) | push 64-bit raw literal value `17`
+| `01010010` | `0x52` | stem:[1] | *INT64*(18) | push 64-bit raw literal value `18`
+| `01010011` | `0x53` | stem:[1] | *INT64*(19) | push 64-bit raw literal value `19`
+| `01010100` | `0x54` | stem:[1] | *INT64*(20) | push 64-bit raw literal value `20`
+| `01010101` | `0x55` | stem:[1] | *INT64*(21) | push 64-bit raw literal value `21`
+| `01010110` | `0x56` | stem:[1] | *INT64*(22) | push 64-bit raw literal value `22`
+| `01010111` | `0x57` | stem:[1] | *INT64*(23) | push 64-bit raw literal value `23`
+| `01011000` | `0x58` | stem:[1] | *INT64*(24) | push 64-bit raw literal value `24`
+| `01011001` | `0x59` | stem:[1] | *INT64*(25) | push 64-bit raw literal value `25`
+| `01011010` | `0x5A` | stem:[1] | *INT64*(26) | push 64-bit raw literal value `26`
+| `01011011` | `0x5B` | stem:[1] | *INT64*(27) | push 64-bit raw literal value `27`
+| `01011100` | `0x5C` | stem:[1] | *INT64*(28) | push 64-bit raw literal value `28`
+| `01011101` | `0x5D` | stem:[1] | *INT64*(29) | push 64-bit raw literal value `29`
+| `01011110` | `0x5E` | stem:[1] | *INT64*(30) | push 64-bit raw literal value `30`
+| `01011111` | `0x5F` | stem:[1] | *INT64*(31) | push 64-bit raw literal value `31`
+| `01100000` | `0x60` | stem:[1] | *INT64*(~32) | push 64-bit raw literal value `~32`
+| `01100001` | `0x61` | stem:[1] | *INT64*(~31) | push 64-bit raw literal value `~31`
+| `01100010` | `0x62` | stem:[1] | *INT64*(~30) | push 64-bit raw literal value `~30`
+| `01100011` | `0x63` | stem:[1] | *INT64*(~29) | push 64-bit raw literal value `~29`
+| `01100100` | `0x64` | stem:[1] | *INT64*(~28) | push 64-bit raw literal value `~28`
+| `01100101` | `0x65` | stem:[1] | *INT64*(~27) | push 64-bit raw literal value `~27`
+| `01100110` | `0x66` | stem:[1] | *INT64*(~26) | push 64-bit raw literal value `~26`
+| `01100111` | `0x67` | stem:[1] | *INT64*(~25) | push 64-bit raw literal value `~25`
+| `01101000` | `0x68` | stem:[1] | *INT64*(~24) | push 64-bit raw literal value `~24`
+| `01101001` | `0x69` | stem:[1] | *INT64*(~23) | push 64-bit raw literal value `~23`
+| `01101010` | `0x6A` | stem:[1] | *INT64*(~22) | push 64-bit raw literal value `~22`
+| `01101011` | `0x6B` | stem:[1] | *INT64*(~21) | push 64-bit raw literal value `~21`
+| `01101100` | `0x6C` | stem:[1] | *INT64*(~20) | push 64-bit raw literal value `~20`
+| `01101101` | `0x6D` | stem:[1] | *INT64*(~19) | push 64-bit raw literal value `~19`
+| `01101110` | `0x6E` | stem:[1] | *INT64*(~18) | push 64-bit raw literal value `~18`
+| `01101111` | `0x6F` | stem:[1] | *INT64*(~17) | push 64-bit raw literal value `~17`
+| `01110000` | `0x70` | stem:[1] | *INT64*(~16) | push 64-bit raw literal value `~16`
+| `01110001` | `0x71` | stem:[1] | *INT64*(~15) | push 64-bit raw literal value `~15`
+| `01110010` | `0x72` | stem:[1] | *INT64*(~14) | push 64-bit raw literal value `~14`
+| `01110011` | `0x73` | stem:[1] | *INT64*(~13) | push 64-bit raw literal value `~13`
+| `01110100` | `0x74` | stem:[1] | *INT64*(~12) | push 64-bit raw literal value `~12`
+| `01110101` | `0x75` | stem:[1] | *INT64*(~11) | push 64-bit raw literal value `~11`
+| `01110110` | `0x76` | stem:[1] | *INT64*(~10) | push 64-bit raw literal value `~10`
+| `01110111` | `0x77` | stem:[1] | *INT64*(~9) | push 64-bit raw literal value `~9`
+| `01111000` | `0x78` | stem:[1] | *INT64*(~8) | push 64-bit raw literal value `~8`
+| `01111001` | `0x79` | stem:[1] | *INT64*(~7) | push 64-bit raw literal value `~7`
+| `01111010` | `0x7A` | stem:[1] | *INT64*(~6) | push 64-bit raw literal value `~6`
+| `01111011` | `0x7B` | stem:[1] | *INT64*(~5) | push 64-bit raw literal value `~5`
+| `01111100` | `0x7C` | stem:[1] | *INT64*(~4) | push 64-bit raw literal value `~4`
+| `01111101` | `0x7D` | stem:[1] | *INT64*(~3) | push 64-bit raw literal value `~3`
+| `01111110` | `0x7E` | stem:[1] | *INT64*(~2) | push 64-bit raw literal value `~2`
+| `01111111` | `0x7F` | stem:[1] | *INT64*(~1) | push 64-bit raw literal value `~1`
+| `10000000` | `0x80` | stem:[2] | *INT63*(stem:[b]) |
+| `10000001` | `0x81` | stem:[3] | *INT63*(stem:[h]) |
+| `10000010` | `0x82` | stem:[5] | *INT63*(stem:[w]) |
+| `10000011` | `0x83` | stem:[9] | *INT63*(stem:[l]) |
+| `10000100` | `0x84` | stem:[5] | *REAL32*(stem:[f]) |
+| `10000101` | `0x85` | stem:[9] | *REAL64*(stem:[d]) |
+| `10000110` | `0x86` | stem:[3] | *BIGINT*(`false`,stem:[uh]) |
+| `10000111` | `0x87` | stem:[3] | *BIGINT*(`true`,stem:[uh]) |
+| `10001000` | `0x88` | 1 | *STR(0)* |
+| `10001001` | `0x89` | stem:[2+ub] | *STR*(stem:[ub]) |
+| `10001010` | `0x8A` | stem:[2+uh] | *STR*(stem:[uh]) |
+| `10001011` | `0x8B` | stem:[2+uw] | *STR*(stem:[uw]) |
+| `10001100` | `0x8C` | stem:[1] | *UTF8*(0) |
+| `10001101` | `0x8D` | stem:[2+n] | *UTF8*(stem:[ub]) |
+| `10001110` | `0x8E` | stem:[3+n] | *UTF8*(stem:[uh]) |
+| `10001111` | `0x8F` | stem:[5+n] | *UTF8*(stem:[uw]) |
+| `10010000` | `0x90` | stem:[2] | *RAWINT*(8,8) |
+| `10010001` | `0x91` | stem:[1] | *UNUSED* |
+| `10010010` | `0x92` | stem:[1] | *UNUSED* |
+| `10010011` | `0x93` | stem:[1] | *UNUSED* |
+| `10010100` | `0x94` | stem:[2] | *RAWINT*(16,8) |
+| `10010101` | `0x95` | stem:[3] | *RAWINT*(16,16) |
+| `10010110` | `0x96` | stem:[1] | *UNUSED* |
+| `10010111` | `0x97` | stem:[1] | *UNUSED* |
+| `10011000` | `0x98` | stem:[2] | *RAWINT*(32,8) |
+| `10011001` | `0x99` | stem:[3] | *RAWINT*(32,16) |
+| `10011010` | `0x9A` | stem:[5] | *RAWINT*(32,32) |
 | `10011011` | `0x9B` | stem:[1] | *UNUSED* | |
-| `10011100` | `0x9C` | stem:[2] | *RAWINT*(64,8) | |
-| `10011101` | `0x9D` | stem:[3] | *RAWINT*(64,16) | |
-| `10011110` | `0x9E` | stem:[5] | *RAWINT*(64,32) | |
-| `10011111` | `0x9F` | stem:[9] | *RAWINT*(64,64) | |
-| `10100000` | `0xA0` | stem:[1] | *RECORD*(1) | build a one-element record |
-| `10100001` | `0xA1` | stem:[1] | *RECORD*(2) | build a two-element record |
-| `10100010` | `0xA2` | stem:[1] | *RECORD*(3) | build a three-element record |
-| `10100011` | `0xA3` | stem:[1] | *RECORD*(4) | build a four-element record |
-| `10100100` | `0xA4` | stem:[1] | *RECORD*(5) | build a five-element record |
-| `10100101` | `0xA5` | stem:[1] | *RECORD*(6) | build a six-element record |
-| `10100110` | `0xA6` | stem:[1] | *RECORD*(7) | build a seven-element record |
-| `10100111` | `0xA7` | stem:[1] | *RECORD*(8) | build an eight-element record |
-| `10101000` | `0xA8` | stem:[1] | *RECORD*(9) | build a nine-element record |
-| `10101001` | `0xA9` | stem:[1] | *RECORD*(10) | build a 10-element record |
-| `10101010` | `0xAA` | stem:[1] | *RECORD*(11) | build a 11-element record |
-| `10101011` | `0xAB` | stem:[1] | *RECORD*(12) | build a 12-element record |
-| `10101100` | `0xAC` | stem:[1] | *RECORD*(13) | build a 13-element record |
-| `10101101` | `0xAD` | stem:[1] | *RECORD*(14) | build a 14-element record |
-| `10101110` | `0xAE` | stem:[2] | *RECORD*(stem:[ub]) | build a stem:[ub]-element record |
-| `10101111` | `0xAF` | stem:[3] | *RECORD*(stem:[uh]) | build a stem:[uh]-element record |
-| `10110000` | `0xB0` | stem:[1] | *RAW*(1) | build a one-element raw record |
-| `10110001` | `0xB1` | stem:[1] | *RAW*(2) | build a two-element raw record |
-| `10110010` | `0xB2` | stem:[1] | *RAW*(3) | build a three-element raw record |
-| `10110011` | `0xB3` | stem:[1] | *RAW*(4) | build a four-element raw record |
-| `10110100` | `0xB4` | stem:[1] | *RAW*(5) | build a five-element raw record |
-| `10110101` | `0xB5` | stem:[1] | *RAW*(6) | build a six-element raw record |
-| `10110110` | `0xB6` | stem:[1] | *RAW*(7) | build a seven-element raw record |
-| `10110111` | `0xB7` | stem:[1] | *RAW*(8) | build an eight-element raw record |
-| `10111000` | `0xB8` | stem:[1] | *RAW*(9) | build a nine-element raw record |
-| `10111001` | `0xB9` | stem:[1] | *RAW*(10) | build a 10-element raw record |
-| `10111010` | `0xBA` | stem:[1] | *RAW*(11) | build a 11-element raw record |
-| `10111011` | `0xBB` | stem:[1] | *RAW*(12) | build a 12-element raw record |
-| `10111100` | `0xBC` | stem:[1] | *RAW*(13) | build a 13-element raw record |
-| `10111101` | `0xBD` | stem:[1] | *RAW*(14) | build a 14-element raw record |
-| `10111110` | `0xBE` | stem:[2 + ub] | *RAW*(stem:[ub]) | build a stem:[ub]-element raw record |
-| `10111111` | `0xBF` | stem:[3 + uh] | *RAW*(stem:[uh]) | build a stem:[uh]-element raw record |
-| `11000000` | `0xC0` | stem:[3] | *MIXED*(stem:[ub_1],stem:[ub_2]) | build a mixed record with stem:[ub_1+ub_2] elements |
-| `11000001` | `0xC1` | stem:[5] | *MIXED*(stem:[uh_1],stem:[uh_2]) | build a mixed record with stem:[uh_1+uh_2] elements |
-| `11000010` | `0xC2` | stem:[1] | *UNUSED* | |
-| `11000011` | `0xC3` | stem:[1] | *UNUSED* | |
-| `11000100` | `0xC4` | stem:[1] | *UNUSED* | |
-| `11000101` | `0xC5` | stem:[1] | *UNUSED* | |
-| `11000110` | `0xC6` | stem:[1] | *UNUSED* | |
-| `11000111` | `0xC7` | stem:[1] | *UNUSED* | |
-| `11001000` | `0xC8` | stem:[1] | *VEC*(0) | build a zero-length vector |
-| `11001001` | `0xC9` | stem:[1] | *VEC*(1) | build a one-element vector |
-| `11001010` | `0xCA` | stem:[1] | *VEC*(2) | build a two-element vector |
-| `11001011` | `0xCB` | stem:[1] | *VEC*(3) | build a three-element vector |
-| `11001100` | `0xCC` | stem:[1] | *VEC*(4) | build a four-element vector |
-| `11001101` | `0xCD` | stem:[1] | *VEC*(5) | build a five-element vector |
-| `11001110` | `0xCE` | stem:[1] | *VEC*(6) | build a six-element vector |
-| `11001111` | `0xCF` | stem:[1] | *VEC*(7) | build a seven-element vector |
-| `11010000` | `0xD0` | stem:[1] | *VEC*(8) | build an eight-element vector |
-| `11010001` | `0xD1` | stem:[1] | *VEC*(9) | build a nine-element vector |
-| `11010010` | `0xD2` | stem:[1] | *VEC*(10) | build a 10-element vector |
-| `11010011` | `0xD3` | stem:[1] | *VEC*(11) | build a 11-element vector |
-| `11010100` | `0xD4` | stem:[1] | *VEC*(12) | build a 12-element vector |
-| `11010101` | `0xD5` | stem:[2] | *VEC*(stem:[ub]) | build a stem:[ub]-element vector |
-| `11010110` | `0xD6` | stem:[3] | *VEC*(stem:[uh]) | build a stem:[uh]-element vector |
-| `11010111` | `0xD7` | stem:[5] | *VEC*(stem:[uw]) | build a stem:[uw]-element vector |
-| `11011000` | `0xD8` | stem:[2+ub]   | *RAWVEC*(8,stem:[ub]) | |
-| `11011001` | `0xD9` | stem:[2+2*ub] | *RAWVEC*(16,stem:[ub]) | |
-| `11011010` | `0xDA` | stem:[2+4*ub] | *RAWVEC*(32,stem:[ub]) | |
-| `11011011` | `0xDB` | stem:[2+8*ub] | *RAWVEC*(64,stem:[ub]) | |
-| `11011100` | `0xDC` | stem:[3+uh]   | *RAWVEC*(8,stem:[uh]) | |
-| `11011101` | `0xDD` | stem:[3+2*uh] | *RAWVEC*(16,stem:[uh]) | |
-| `11011110` | `0xDE` | stem:[3+4*uh] | *RAWVEC*(32,stem:[uh]) | |
-| `11011111` | `0xDF` | stem:[3+8*uh] | *RAWVEC*(64,stem:[uh]) | |
-| `11100000` | `0xE0` | stem:[5+uw]   | *RAWVEC*(8,stem:[uw]) | |
-| `11100001` | `0xE1` | stem:[5+2*uw] | *RAWVEC*(16,stem:[uw]) | |
-| `11100010` | `0xE2` | stem:[5+4*uw] | *RAWVEC*(32,stem:[uw]) | |
-| `11100011` | `0xE3` | stem:[5+8*uw] | *RAWVEC*(64,stem:[uw]) | |
-| `11100100` | `0xE4` | stem:[1] | *UNUSED* | |
-| `11100101` | `0xE5` | stem:[1] | *UNUSED* | |
-| `11100110` | `0xE6` | stem:[1] | *UNUSED* | |
-| `11100111` | `0xE7` | stem:[1] | *UNUSED* | |
-| `11101000` | `0xE8` | stem:[1] | *STORE*(0) | |
-| `11101001` | `0xE9` | stem:[1] | *STORE*(1) | |
-| `11101010` | `0xEA` | stem:[1] | *STORE*(2) | |
-| `11101011` | `0xEB` | stem:[1] | *STORE*(3) | |
-| `11101100` | `0xEC` | stem:[1] | *STORE*(4) | |
-| `11101101` | `0xED` | stem:[1] | *STORE*(5) | |
-| `11101110` | `0xEE` | stem:[1] | *STORE*(6) | |
-| `11101111` | `0xEF` | stem:[3] | *STORE*(stem:[uh]) | |
-| `11110000` | `0xF0` | stem:[1] | *LOAD*(0) | |
-| `11110001` | `0xF1` | stem:[1] | *LOAD*(1) | |
-| `11110010` | `0xF2` | stem:[1] | *LOAD*(2) | |
-| `11110011` | `0xF3` | stem:[1] | *LOAD*(3) | |
-| `11110100` | `0xF4` | stem:[1] | *LOAD*(4) | |
-| `11110101` | `0xF5` | stem:[1] | *LOAD*(5) | |
-| `11110110` | `0xF6` | stem:[1] | *LOAD*(6) | |
-| `11110111` | `0xF7` | stem:[3] | *LOAD*(stem:[uh]) | |
-| `11111000` | `0xF8` | stem:[1] | *CONCAT*(2) | pop and concatenate two records |
-| `11111001` | `0xF9` | stem:[1] | *CONCAT*(3) | pop and concatenate three records |
-| `11111010` | `0xFA` | stem:[1] | *CONCAT*(4) | pop and concatenate four records |
-| `11111011` | `0xFB` | stem:[1] | *CONCAT*(5) | pop and concatenate five records |
-| `11111100` | `0xFC` | stem:[1] | *CONCAT*(6) | pop and concatenate six records |
-| `11111101` | `0xFD` | stem:[1] | *CONCAT*(7) | pop and concatenate seven records |
-| `11111110` | `0xFE` | stem:[1] | *CONCAT*(8) | pop and concatenate eight records |
-| `11111111` | `0xFF` | stem:[1] | *RETURN* | pop and return the top of the stack |
+| `10011100` | `0x9C` | stem:[2] | *RAWINT*(64,8) |
+| `10011101` | `0x9D` | stem:[3] | *RAWINT*(64,16) |
+| `10011110` | `0x9E` | stem:[5] | *RAWINT*(64,32) |
+| `10011111` | `0x9F` | stem:[9] | *RAWINT*(64,64) |
+| `10100000` | `0xA0` | stem:[1] | *RECORD*(1) | build a one-element record
+| `10100001` | `0xA1` | stem:[1] | *RECORD*(2) | build a two-element record
+| `10100010` | `0xA2` | stem:[1] | *RECORD*(3) | build a three-element record
+| `10100011` | `0xA3` | stem:[1] | *RECORD*(4) | build a four-element record
+| `10100100` | `0xA4` | stem:[1] | *RECORD*(5) | build a five-element record
+| `10100101` | `0xA5` | stem:[1] | *RECORD*(6) | build a six-element record
+| `10100110` | `0xA6` | stem:[1] | *RECORD*(7) | build a seven-element record
+| `10100111` | `0xA7` | stem:[1] | *RECORD*(8) | build an eight-element record
+| `10101000` | `0xA8` | stem:[1] | *RECORD*(9) | build a nine-element record
+| `10101001` | `0xA9` | stem:[1] | *RECORD*(10) | build a 10-element record
+| `10101010` | `0xAA` | stem:[1] | *RECORD*(11) | build a 11-element record
+| `10101011` | `0xAB` | stem:[1] | *RECORD*(12) | build a 12-element record
+| `10101100` | `0xAC` | stem:[1] | *RECORD*(13) | build a 13-element record
+| `10101101` | `0xAD` | stem:[1] | *RECORD*(14) | build a 14-element record
+| `10101110` | `0xAE` | stem:[2] | *RECORD*(stem:[ub]) | build a stem:[ub]-element record
+| `10101111` | `0xAF` | stem:[3] | *RECORD*(stem:[uh]) | build a stem:[uh]-element record
+| `10110000` | `0xB0` | stem:[1] | *RAW*(1) | build a one-element raw record
+| `10110001` | `0xB1` | stem:[1] | *RAW*(2) | build a two-element raw record
+| `10110010` | `0xB2` | stem:[1] | *RAW*(3) | build a three-element raw record
+| `10110011` | `0xB3` | stem:[1] | *RAW*(4) | build a four-element raw record
+| `10110100` | `0xB4` | stem:[1] | *RAW*(5) | build a five-element raw record
+| `10110101` | `0xB5` | stem:[1] | *RAW*(6) | build a six-element raw record
+| `10110110` | `0xB6` | stem:[1] | *RAW*(7) | build a seven-element raw record
+| `10110111` | `0xB7` | stem:[1] | *RAW*(8) | build an eight-element raw record
+| `10111000` | `0xB8` | stem:[1] | *RAW*(9) | build a nine-element raw record
+| `10111001` | `0xB9` | stem:[1] | *RAW*(10) | build a 10-element raw record
+| `10111010` | `0xBA` | stem:[1] | *RAW*(11) | build a 11-element raw record
+| `10111011` | `0xBB` | stem:[1] | *RAW*(12) | build a 12-element raw record
+| `10111100` | `0xBC` | stem:[1] | *RAW*(13) | build a 13-element raw record
+| `10111101` | `0xBD` | stem:[1] | *RAW*(14) | build a 14-element raw record
+| `10111110` | `0xBE` | stem:[2 + ub] | *RAW*(stem:[ub]) | build a stem:[ub]-element raw record
+| `10111111` | `0xBF` | stem:[3 + uh] | *RAW*(stem:[uh]) | build a stem:[uh]-element raw record
+| `11000000` | `0xC0` | stem:[3] | *MIXED*(stem:[ub_1],stem:[ub_2]) | build a mixed record with stem:[ub_1+ub_2] elements
+| `11000001` | `0xC1` | stem:[5] | *MIXED*(stem:[uh_1],stem:[uh_2]) | build a mixed record with stem:[uh_1+uh_2] elements
+| `11000010` | `0xC2` | stem:[1] | *UNUSED* |
+| `11000011` | `0xC3` | stem:[1] | *UNUSED* |
+| `11000100` | `0xC4` | stem:[1] | *UNUSED* |
+| `11000101` | `0xC5` | stem:[1] | *UNUSED* |
+| `11000110` | `0xC6` | stem:[1] | *UNUSED* |
+| `11000111` | `0xC7` | stem:[1] | *UNUSED* |
+| `11001000` | `0xC8` | stem:[1] | *VEC*(0) | build a zero-length vector
+| `11001001` | `0xC9` | stem:[1] | *VEC*(1) | build a one-element vector
+| `11001010` | `0xCA` | stem:[1] | *VEC*(2) | build a two-element vector
+| `11001011` | `0xCB` | stem:[1] | *VEC*(3) | build a three-element vector
+| `11001100` | `0xCC` | stem:[1] | *VEC*(4) | build a four-element vector
+| `11001101` | `0xCD` | stem:[1] | *VEC*(5) | build a five-element vector
+| `11001110` | `0xCE` | stem:[1] | *VEC*(6) | build a six-element vector
+| `11001111` | `0xCF` | stem:[1] | *VEC*(7) | build a seven-element vector
+| `11010000` | `0xD0` | stem:[1] | *VEC*(8) | build an eight-element vector
+| `11010001` | `0xD1` | stem:[1] | *VEC*(9) | build a nine-element vector
+| `11010010` | `0xD2` | stem:[1] | *VEC*(10) | build a 10-element vector
+| `11010011` | `0xD3` | stem:[1] | *VEC*(11) | build a 11-element vector
+| `11010100` | `0xD4` | stem:[1] | *VEC*(12) | build a 12-element vector
+| `11010101` | `0xD5` | stem:[2] | *VEC*(stem:[ub]) | build a stem:[ub]-element vector
+| `11010110` | `0xD6` | stem:[3] | *VEC*(stem:[uh]) | build a stem:[uh]-element vector
+| `11010111` | `0xD7` | stem:[5] | *VEC*(stem:[uw]) | build a stem:[uw]-element vector
+| `11011000` | `0xD8` | stem:[2+ub]   | *RAWVEC*(8,stem:[ub]) |
+| `11011001` | `0xD9` | stem:[2+2*ub] | *RAWVEC*(16,stem:[ub]) |
+| `11011010` | `0xDA` | stem:[2+4*ub] | *RAWVEC*(32,stem:[ub]) |
+| `11011011` | `0xDB` | stem:[2+8*ub] | *RAWVEC*(64,stem:[ub]) |
+| `11011100` | `0xDC` | stem:[3+uh]   | *RAWVEC*(8,stem:[uh]) |
+| `11011101` | `0xDD` | stem:[3+2*uh] | *RAWVEC*(16,stem:[uh]) |
+| `11011110` | `0xDE` | stem:[3+4*uh] | *RAWVEC*(32,stem:[uh]) |
+| `11011111` | `0xDF` | stem:[3+8*uh] | *RAWVEC*(64,stem:[uh]) |
+| `11100000` | `0xE0` | stem:[5+uw]   | *RAWVEC*(8,stem:[uw]) |
+| `11100001` | `0xE1` | stem:[5+2*uw] | *RAWVEC*(16,stem:[uw]) |
+| `11100010` | `0xE2` | stem:[5+4*uw] | *RAWVEC*(32,stem:[uw]) |
+| `11100011` | `0xE3` | stem:[5+8*uw] | *RAWVEC*(64,stem:[uw]) |
+| `11100100` | `0xE4` | stem:[1] | *UNUSED* |
+| `11100101` | `0xE5` | stem:[1] | *UNUSED* |
+| `11100110` | `0xE6` | stem:[1] | *UNUSED* |
+| `11100111` | `0xE7` | stem:[1] | *UNUSED* |
+| `11101000` | `0xE8` | stem:[1] | *STORE*(0) |
+| `11101001` | `0xE9` | stem:[1] | *STORE*(1) |
+| `11101010` | `0xEA` | stem:[1] | *STORE*(2) |
+| `11101011` | `0xEB` | stem:[1] | *STORE*(3) |
+| `11101100` | `0xEC` | stem:[1] | *STORE*(4) |
+| `11101101` | `0xED` | stem:[1] | *STORE*(5) |
+| `11101110` | `0xEE` | stem:[1] | *STORE*(6) |
+| `11101111` | `0xEF` | stem:[3] | *STORE*(stem:[uh]) |
+| `11110000` | `0xF0` | stem:[1] | *LOAD*(0) |
+| `11110001` | `0xF1` | stem:[1] | *LOAD*(1) |
+| `11110010` | `0xF2` | stem:[1] | *LOAD*(2) |
+| `11110011` | `0xF3` | stem:[1] | *LOAD*(3) |
+| `11110100` | `0xF4` | stem:[1] | *LOAD*(4) |
+| `11110101` | `0xF5` | stem:[1] | *LOAD*(5) |
+| `11110110` | `0xF6` | stem:[1] | *LOAD*(6) |
+| `11110111` | `0xF7` | stem:[3] | *LOAD*(stem:[uh]) |
+| `11111000` | `0xF8` | stem:[1] | *CONCAT*(2) | pop and concatenate two records
+| `11111001` | `0xF9` | stem:[1] | *CONCAT*(3) | pop and concatenate three records
+| `11111010` | `0xFA` | stem:[1] | *CONCAT*(4) | pop and concatenate four records
+| `11111011` | `0xFB` | stem:[1] | *CONCAT*(5) | pop and concatenate five records
+| `11111100` | `0xFC` | stem:[1] | *CONCAT*(6) | pop and concatenate six records
+| `11111101` | `0xFD` | stem:[1] | *CONCAT*(7) | pop and concatenate seven records
+| `11111110` | `0xFE` | stem:[1] | *CONCAT*(8) | pop and concatenate eight records
+| `11111111` | `0xFF` | stem:[1] | *RETURN* | pop and return the top of the stack
 |====
