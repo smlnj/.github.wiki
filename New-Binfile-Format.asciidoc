@@ -193,7 +193,7 @@ A GUID section (tag `"GUID"`) holds a single GUID, which is a string generated b
 === Literal Section
 
 The literal section (tag `"LITS"`) contains the
-https://github.com/smlnj/.github/wiki/Literals[bytecode]
+https://github.com/smlnj/.github/wiki/Literals-v3[bytecode]
 for generating the literal vector for a compilation unit.
 
 === Code Section

@@ -57,8 +57,11 @@ the **SML/NJ** implementation.
   -- describes the layout of the *binfiles* that are used to hold the
   results of compilation.
 
-* [[Literals]]
-  -- describes the bytecode used to generate a literal table.
+* [[Literals (Version 2)|Literals-v2]]
+  -- describes Version 2 of the the bytecode used to generate a literal table.
+
+* [[Literals (Version 3)|Literals-v3]]
+  -- describes Version 3 of the the bytecode used to generate a literal table.
 
 * [[Linkage Between the Runtime System and SML Code|Runtime-System-Linkage]]
   -- describes the mechanisms used to access runtime-system services from

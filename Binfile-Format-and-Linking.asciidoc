@@ -179,7 +179,7 @@ segment -- responsible for creating literal constants on the heap.
 The idea is that code in the data segment will be executed only once at
 link-time. Thus, it can then be garbage-collected immediately. (In fact,
 the data segment does not consist of machine code but of code for an
-https://github.com/smlnj/smlnj/wiki/Literals[internal bytecode engine].)
+https://github.com/smlnj/smlnj/wiki/Literals-v2[internal bytecode engine].)
 The second segment is the executable code for the module.
 
 In the *binfile*, each code segment consists of a size __s__, entry point, and
