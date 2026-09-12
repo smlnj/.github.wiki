@@ -111,7 +111,7 @@ We describe the instruction encoding below.
 
 * **RETURN**
     signals the end of the program; the stack depth should be one and that value
-    is popped and returns as the result.
+    is popped and returned as the result.
 
 ### Future extensions
 
