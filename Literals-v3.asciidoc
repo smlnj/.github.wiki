@@ -197,7 +197,7 @@ In the encoding below, we use the following conventions:
 
 === Encoding
 
-[cols="^4a,^2a,^2a,^5a,<15a",options="header"]
+[cols="^4a,^2a,^2a,^5a,<20a",options="header"]
 |====
 | Opcode (bits) | Opcode (hex) | Length | Operation | Description
 | `00000000` | `0x00` | $1$ | *INT63*(0)  | push tagged literal value `0`
@@ -335,8 +335,8 @@ In the encoding below, we use the following conventions:
 | `10000011` | `0x83` | $9$ | *INT63*($l$) |
 | `10000100` | `0x84` | $5$ | *REAL32*($f$) |
 | `10000101` | `0x85` | $9$ | *REAL64*($d$) |
-| `10000110` | `0x86` | $3$ | *BIGINT*(`false`,$uh$) |
-| `10000111` | `0x87` | $3$ | *BIGINT*(`true`,$uh$) |
+| `10000110` | `0x86` | $3$ | *BIGINT*(`false`, $uh$) |
+| `10000111` | `0x87` | $3$ | *BIGINT*(`true`, $uh$) |
 | `10001000` | `0x88` | 1 | *STR(0)* |
 | `10001001` | `0x89` | $2+ub$ | *STR*($ub$) |
 | `10001010` | `0x8A` | $2+uh$ | *STR*($uh$) |
@@ -356,7 +356,7 @@ In the encoding below, we use the following conventions:
 | `10011000` | `0x98` | $2$ | *RAWINT*(32,8) |
 | `10011001` | `0x99` | $3$ | *RAWINT*(32,16) |
 | `10011010` | `0x9A` | $5$ | *RAWINT*(32,32) |
-| `10011011` | `0x9B` | $1$ | *UNUSED* | |
+| `10011011` | `0x9B` | $1$ | *UNUSED* |
 | `10011100` | `0x9C` | $2$ | *RAWINT*(64,8) |
 | `10011101` | `0x9D` | $3$ | *RAWINT*(64,16) |
 | `10011110` | `0x9E` | $5$ | *RAWINT*(64,32) |
@@ -393,8 +393,8 @@ In the encoding below, we use the following conventions:
 | `10111101` | `0xBD` | $1$ | *RAW*(14) | build a 14-element raw record
 | `10111110` | `0xBE` | $2 + ub$ | *RAW*($ub$) | build a $ub$-element raw record
 | `10111111` | `0xBF` | $3 + uh$ | *RAW*($uh$) | build a $uh$-element raw record
-| `11000000` | `0xC0` | $3$ | *MIXED*($ub_1$,$ub_2$) | build a mixed record with $ub_1+ub_2$ elements
-| `11000001` | `0xC1` | $5$ | *MIXED*($uh_1$,$uh_2$) | build a mixed record with $uh_1+uh_2$ elements
+| `11000000` | `0xC0` | $3$ | *MIXED*($ub_1,ub_2$) | build a mixed record with $ub_1+ub_2$ elements
+| `11000001` | `0xC1` | $5$ | *MIXED*($uh_1,uh_2$) | build a mixed record with $uh_1+uh_2$ elements
 | `11000010` | `0xC2` | $1$ | *UNUSED* |
 | `11000011` | `0xC3` | $1$ | *UNUSED* |
 | `11000100` | `0xC4` | $1$ | *UNUSED* |
@@ -417,18 +417,18 @@ In the encoding below, we use the following conventions:
 | `11010101` | `0xD5` | $2$ | *VEC*($ub$) | build a $ub$-element vector
 | `11010110` | `0xD6` | $3$ | *VEC*($uh$) | build a $uh$-element vector
 | `11010111` | `0xD7` | $5$ | *VEC*($uw$) | build a $uw$-element vector
-| `11011000` | `0xD8` | $2+ub$   | *RAWVEC*(8,$ub$) |
-| `11011001` | `0xD9` | $2+2*ub$ | *RAWVEC*(16,$ub$) |
-| `11011010` | `0xDA` | $2+4*ub$ | *RAWVEC*(32,$ub$) |
-| `11011011` | `0xDB` | $2+8*ub$ | *RAWVEC*(64,$ub$) |
-| `11011100` | `0xDC` | $3+uh$   | *RAWVEC*(8,$uh$) |
-| `11011101` | `0xDD` | $3+2*uh$ | *RAWVEC*(16,$uh$) |
-| `11011110` | `0xDE` | $3+4*uh$ | *RAWVEC*(32,$uh$) |
-| `11011111` | `0xDF` | $3+8*uh$ | *RAWVEC*(64,$uh$) |
-| `11100000` | `0xE0` | $5+uw$   | *RAWVEC*(8,$uw$) |
-| `11100001` | `0xE1` | $5+2*uw$ | *RAWVEC*(16,$uw$) |
-| `11100010` | `0xE2` | $5+4*uw$ | *RAWVEC*(32,$uw$) |
-| `11100011` | `0xE3` | $5+8*uw$ | *RAWVEC*(64,$uw$) |
+| `11011000` | `0xD8` | $2+ub$   | *RAWVEC*($8,ub$) |
+| `11011001` | `0xD9` | $2+2*ub$ | *RAWVEC*($16,ub$) |
+| `11011010` | `0xDA` | $2+4*ub$ | *RAWVEC*($32,ub$) |
+| `11011011` | `0xDB` | $2+8*ub$ | *RAWVEC*($64,ub$) |
+| `11011100` | `0xDC` | $3+uh$   | *RAWVEC*($8,uh$) |
+| `11011101` | `0xDD` | $3+2*uh$ | *RAWVEC*($16,uh$) |
+| `11011110` | `0xDE` | $3+4*uh$ | *RAWVEC*($32,uh$) |
+| `11011111` | `0xDF` | $3+8*uh$ | *RAWVEC*($64,uh$) |
+| `11100000` | `0xE0` | $5+uw$   | *RAWVEC*($8,uw$) |
+| `11100001` | `0xE1` | $5+2*uw$ | *RAWVEC*($16,uw$) |
+| `11100010` | `0xE2` | $5+4*uw$ | *RAWVEC*($32,uw$) |
+| `11100011` | `0xE3` | $5+8*uw$ | *RAWVEC*($64,uw$) |
 | `11100100` | `0xE4` | $1$ | *UNUSED* |
 | `11100101` | `0xE5` | $1$ | *UNUSED* |
 | `11100110` | `0xE6` | $1$ | *UNUSED* |
