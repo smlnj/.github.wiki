@@ -232,7 +232,6 @@ In the encoding below, we use the following conventions:
 | `00011101` | `0x1D` | $1$ | *INT63*(29) | push tagged literal value `29`
 | `00011110` | `0x1E` | $1$ | *INT63*(30) | push tagged literal value `30`
 | `00011111` | `0x1F` | $1$ | *INT63*(31) | push tagged literal value `31`
-| `00100000` | `0x20` | $1$ | *INT63*(-32) | push tagged literal value `~32`
 | `00100000` | `0x20` | $1$ | *INT63*(~32) | push tagged literal value `~32`
 | `00100001` | `0x21` | $1$ | *INT63*(~31) | push tagged literal value `~31`
 | `00100010` | `0x22` | $1$ | *INT63*(~30) | push tagged literal value `~30`
@@ -337,10 +336,10 @@ In the encoding below, we use the following conventions:
 | `10000101` | `0x85` | $9$ | *REAL64*($d$) |
 | `10000110` | `0x86` | $3$ | *BIGINT*(`false`, $uh$) |
 | `10000111` | `0x87` | $3$ | *BIGINT*(`true`, $uh$) |
-| `10001000` | `0x88` | 1 | *STR(0)* |
-| `10001001` | `0x89` | $2+ub$ | *STR*($ub$) |
-| `10001010` | `0x8A` | $2+uh$ | *STR*($uh$) |
-| `10001011` | `0x8B` | $2+uw$ | *STR*($uw$) |
+| `10001000` | `0x88` | 1 | *STR8*(0) |
+| `10001001` | `0x89` | $2+ub$ | *STR8*($ub$) |
+| `10001010` | `0x8A` | $2+uh$ | *STR8*($uh$) |
+| `10001011` | `0x8B` | $2+uw$ | *STR8*($uw$) |
 | `10001100` | `0x8C` | $1$ | *UTF8*(0) |
 | `10001101` | `0x8D` | $2+n$ | *UTF8*($ub$) |
 | `10001110` | `0x8E` | $3+n$ | *UTF8*($uh$) |
