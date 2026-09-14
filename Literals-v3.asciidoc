@@ -1,5 +1,5 @@
 :Author: John Reppy
-:Date: 2026-09-12
+:Date: 2026-09-14
 :stem: asciimath
 :source-highlighter: pygments
 
@@ -337,13 +337,13 @@ In the encoding below, we use the following conventions:
 | `10000110` | `0x86` | $3$ | *BIGINT*(`false`, $uh$) |
 | `10000111` | `0x87` | $3$ | *BIGINT*(`true`, $uh$) |
 | `10001000` | `0x88` | 1 | *STR8*(0) |
-| `10001001` | `0x89` | $2+ub$ | *STR8*($ub$) |
-| `10001010` | `0x8A` | $2+uh$ | *STR8*($uh$) |
-| `10001011` | `0x8B` | $2+uw$ | *STR8*($uw$) |
-| `10001100` | `0x8C` | $1$ | *UTF8*(0) |
-| `10001101` | `0x8D` | $2+n$ | *UTF8*($ub$) |
-| `10001110` | `0x8E` | $3+n$ | *UTF8*($uh$) |
-| `10001111` | `0x8F` | $5+n$ | *UTF8*($uw$) |
+| `10001001` | `0x89` | $2+ub$ | *STR8*($ub$) | build an empty string
+| `10001010` | `0x8A` | $2+uh$ | *STR8*($uh$) | build a string
+| `10001011` | `0x8B` | $2+uw$ | *STR8*($uw$) | build a string
+| `10001100` | `0x8C` | $1$ | *UTF8*(0) | build a UTF8 empty wide-string
+| `10001101` | `0x8D` | $2+n$ | *UTF8*($ub$) | build a UTF8 encoded wide-string
+| `10001110` | `0x8E` | $3+n$ | *UTF8*($uh$) | build a UTF8 encoded wide-string
+| `10001111` | `0x8F` | $5+n$ | *UTF8*($uw$) | build a UTF8 encoded wide-string
 | `10010000` | `0x90` | $2$ | *RAWINT*(8,8) |
 | `10010001` | `0x91` | $1$ | *UNUSED* |
 | `10010010` | `0x92` | $1$ | *UNUSED* |
