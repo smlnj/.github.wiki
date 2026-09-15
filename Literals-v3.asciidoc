@@ -113,9 +113,6 @@ aggregate.  The encoding of these is described below.
 * *VEC*($n$) pop $n$ values, construct a vector from them,
     and push it on the stack.  The values should be *uniform* values.
 
-* *RAWVEC*($k,n$) construct a raw vector of $n$ $k$-bit elements from
-    the instruction stream and push it on the stack.
-
 * *CONCAT*($n$) pop $n$ records/vectors from the stack, concatenate them
     into a single record/vector, and push the result on the stack.  This
     operation allows the implementation to avoid excessively large stacks
@@ -153,6 +150,9 @@ reserved for future use.
 * *UTF8*($n$) constructs an $n$-character wide-string literal from the
     instruction stream and pushes it on the stack. The string literal is
     encoded using the UTF-8 variable-length encoding.
+
+* *RAWVEC*($k,n$) construct a raw vector of $n$ $k$-bit elements from
+    the instruction stream and push it on the stack.
 
 == Instruction encoding
 
