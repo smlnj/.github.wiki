@@ -401,21 +401,21 @@ In the encoding below, we use the following conventions:
 | `11000110` | `0xC6` | $1$ | *UNUSED* |
 | `11000111` | `0xC7` | $1$ | *UNUSED* |
 | `11001000` | `0xC8` | $1$ | *VEC*(0) | build a zero-length vector
-| `11001001` | `0xC9` | $1$ | *VEC*(1) | build a one-element vector
-| `11001010` | `0xCA` | $1$ | *VEC*(2) | build a two-element vector
-| `11001011` | `0xCB` | $1$ | *VEC*(3) | build a three-element vector
-| `11001100` | `0xCC` | $1$ | *VEC*(4) | build a four-element vector
-| `11001101` | `0xCD` | $1$ | *VEC*(5) | build a five-element vector
-| `11001110` | `0xCE` | $1$ | *VEC*(6) | build a six-element vector
-| `11001111` | `0xCF` | $1$ | *VEC*(7) | build a seven-element vector
-| `11010000` | `0xD0` | $1$ | *VEC*(8) | build an eight-element vector
-| `11010001` | `0xD1` | $1$ | *VEC*(9) | build a nine-element vector
-| `11010010` | `0xD2` | $1$ | *VEC*(10) | build a 10-element vector
-| `11010011` | `0xD3` | $1$ | *VEC*(11) | build a 11-element vector
-| `11010100` | `0xD4` | $1$ | *VEC*(12) | build a 12-element vector
-| `11010101` | `0xD5` | $2$ | *VEC*($ub$) | build a $ub$-element vector
-| `11010110` | `0xD6` | $3$ | *VEC*($uh$) | build a $uh$-element vector
-| `11010111` | `0xD7` | $5$ | *VEC*($uw$) | build a $uw$-element vector
+| `11001001` | `0xC9` | $2$ | *VEC*($ub$) | build a $ub$-element vector
+| `11001010` | `0xCA` | $3$ | *VEC*($uh$) | build a $uh$-element vector
+| `11001011` | `0xCB` | $5$ | *VEC*($uw$) | build a $uw$-element vector
+| `11001100` | `0xCC` | $1$ | *UNUSED* |
+| `11001101` | `0xCD` | $1$ | *UNUSED* |
+| `11001110` | `0xCE` | $1$ | *UNUSED* |
+| `11001111` | `0xCF` | $1$ | *UNUSED* |
+| `11010000` | `0xD0` | $1$ | *UNUSED* |
+| `11010001` | `0xD1` | $1$ | *UNUSED* |
+| `11010010` | `0xD2` | $1$ | *UNUSED* |
+| `11010011` | `0xD3` | $1$ | *UNUSED* |
+| `11010100` | `0xD4` | $1$ | *UNUSED* |
+| `11010101` | `0xD5` | $1$ | *UNUSED* |
+| `11010110` | `0xD6` | $1$ | *UNUSED* |
+| `11010111` | `0xD7` | $1$ | *UNUSED* |
 | `11011000` | `0xD8` | $2+ub$   | *RAWVEC*($8,ub$) |
 | `11011001` | `0xD9` | $2+2*ub$ | *RAWVEC*($16,ub$) |
 | `11011010` | `0xDA` | $2+4*ub$ | *RAWVEC*($32,ub$) |
