@@ -403,7 +403,7 @@ In the encoding below, we use the following conventions:
 | `11001000` | `0xC8` | $1$ | *VEC*(0) | build a zero-length vector
 | `11001001` | `0xC9` | $2$ | *VEC*($ub$) | build a $ub$-element vector
 | `11001010` | `0xCA` | $3$ | *VEC*($uh$) | build a $uh$-element vector
-| `11001011` | `0xCB` | $5$ | *VEC*($uw$) | build a $uw$-element vector
+| `11001011` | `0xCB` | $1$ | *UNUSED* |
 | `11001100` | `0xCC` | $1$ | *UNUSED* |
 | `11001101` | `0xCD` | $1$ | *UNUSED* |
 | `11001110` | `0xCE` | $1$ | *UNUSED* |
