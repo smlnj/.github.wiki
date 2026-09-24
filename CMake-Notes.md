@@ -22,7 +22,7 @@ CMake is designed to satisfy different groups; to make things concrete I'll use 
 
 ## General rules
 
-Because Joe writes files for himself, Sam, and Debbie, there are some important guidelines to follow to make sure no one steps on each-other's feet:
+Because Joe writes files for himself, Sam, and Debbie, there are some important guidelines to follow to make sure no one steps on each-other's toes:
 
 1. Don't set `CMAKE_*` variables in CMakeLists.txt
 
