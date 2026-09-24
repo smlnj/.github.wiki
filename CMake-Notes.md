@@ -22,7 +22,7 @@ CMake is designed to satisfy different groups; to make things concrete I'll use 
 
 ## General rules
 
-Because Joe writes files for himself, Sam, and Debbie, there are some important guidelines to follow to make sure no one steps on each-other's toes:
+Because Joe writes files for himself, Sam, and Debbie, there are some important guidelines to follow to make sure no one steps on each others' toes:
 
 1. Don't set `CMAKE_*` variables in CMakeLists.txt
 
@@ -51,6 +51,51 @@ Because Joe writes files for himself, Sam, and Debbie, there are some important 
 Modern CMake[^2] is based around *targets*. These are usually created with `add_executable` and `add_library`.
 These targets can be marked as dependencies of each other, and marked for installation.
 
+```cmake
+# Library
+add_library(mylib
+  src/mylib.cpp)
+# mark the necessary header files
+target_sources(mylib
+  FILE_SET HEADERS BASE_DIRS include FILES include/mylib/mylib.hpp)
+# mylib needs C++ 17 or later
+target_compile_features(mylib cxx_std_17)
+# mylib depends on ZLIB, but its interface doesn't mention zlib
+target_link_libraries(mylib PRIVATE ZLIB::ZLIB)
+
+# mylib should be installed. I'll talk about exports later
+install(TARGETS mylib EXPORT mylibTargets)
+```
+
+## CMake cross-project dependencies
+
+CMake can import dependencies from the system or elsewhere using `find_package`.
+If the other library was built with CMake, it will have a file named `otherlib.cmake` which is used to define the targets that `otherlib` defined.
+
+## Configure-time Downloads
+
+CMake also supports downloading files at configure-time via `FetchContent`.
+Files downloaded this way can also be provided in an offline manner for Debbie.
+
+```cmake
+include(FetchContent)
+
+# These calls define where "${arch}_bootfiles" can be found
+FetchContent_Declare(
+  amd64_bootfiles
+  URL https://smlnj.org/dist/working/...
+  URL_HASH sha256=44ad139c886c65ef813a61d0721fdbed9fe854210b69b2bd612fea360beb0cbf
+)
+FetchContent_Declare(
+  arm64_bootfiles
+  URL https://smlnj.org/dist/working/...
+  URL_HASH sha256=43015642bf8ba3a4939d9b7c1e20283fa83a9c98770ccd3c7b6f1a50235b2203
+)
+# This actually downloads the files
+FetchContent_MakeAvailable(${arch}_bootfiles)
+
+message(STATUS "downloaded ${arch}_bootfiles to ${${arch}_bootfiles_SOURCE_DIR}")
+```
 
 [^1]: This idea was taken from the Kubernetes Gateway API docs
 
