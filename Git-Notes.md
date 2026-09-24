@@ -7,6 +7,15 @@ the **SML/NJ** development branch.
 git clone --recurse-submodules git@github.com:smlnj/smlnj.git
 ```
 
+or
+
+```console
+git clone git@github.com:smlnj/smlnj.git
+cd smlnj
+# Oops, forgot to download the submodule
+git submodule update --init
+```
+
 ## Update the LLVM submodule to the latest version
 
 Switch to the submodule directory and then update to the
