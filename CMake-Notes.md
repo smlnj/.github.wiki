@@ -11,13 +11,14 @@ CMake is designed to satisfy different groups; to make things concrete I'll use 
   This may involve switching between different dependency versions and swapping between Debug and RelWithDebInfo builds to test correctness and speed respectively.
 
 - Sam is an SML/NJ **end-user**.
-  He is a university student whose teacher told them he needs SML/NJ, and needs to build from source.
+  He is a university student whose teacher told him that he needs SML/NJ, but needs to build from source.
   The main ask is that the installation works in a predictable manner.
 
 - Debbie is a **Debian package maintainer**.
   Her responsibility is to maintain the Debian `smlnj` package.
   The distribution has some required policies on whether or not to include debug symbols, handling binary stripping, and the use of compiler flags that deal with hardening.
-  Because of this, she may also rebuild the project from source and not distribute any binary file downloaded from `smlnj.org`.
+  Because of this, she may also re-bootstrap the project to not distribute any binary file downloaded from `smlnj.org`.
+  The build system also needs to be offline, so all files must be downloaded before the build starts.
 
 ## General rules
 
