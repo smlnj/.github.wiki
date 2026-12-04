@@ -14,7 +14,7 @@ To add a new feature or fix an existing bug:
    # Create the branch on GitHub
    git push --set-upstream origin <branch>
    ```
-2. Implement and test the new code. When the `main` has been updated,
+2. Implement and test the new code. If the `main` branch has been updated,
    synchronize with `main` by rebasing the development branch:
    ```console
    # Reset the branching point to the current HEAD of main (--autostash
@@ -29,6 +29,9 @@ To add a new feature or fix an existing bug:
    - Using [github.com](https://github.com/smlnj/smlnj/pulls),
      `New pull request -> base: main, compare: <branch>`
    - Using the CLI, `gh pr create`.
+
+4. A PR can be updated by making changes to the branch and then pushing them
+   to GitHub.  The PR is automatically updated.
 
 If one accidentally commits to `main`, the following commands can be used to
 move the commits to a new branch and restore `main`.
